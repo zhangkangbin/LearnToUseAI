@@ -38,6 +38,13 @@ class MarkdownConversionTests(unittest.TestCase):
         self.assertIn('class="toc"', html)
         self.assertIn('class="progress"', html)
 
+    def test_local_reader_link_keeps_section_anchor(self):
+        builder = load_builder()
+        html, _ = builder.markdown_to_html(
+            "[实战](./劳动法律师用AI运营公众号实战.md#每日备稿)"
+        )
+        self.assertIn('href="./劳动法律师用AI运营公众号实战.html#每日备稿"', html)
+
 
 class GeneratedSiteTests(unittest.TestCase):
     def test_generated_pages_include_required_reader_features(self):
@@ -46,6 +53,7 @@ class GeneratedSiteTests(unittest.TestCase):
             "普通人如何高效使用AI-基础篇.html",
             "普通人如何高效使用AI-进阶篇.html",
             "普通人如何高效使用AI-精通篇.html",
+            "劳动法律师用AI运营公众号实战.html",
         ]
         for name in expected:
             path = ROOT / name
@@ -58,6 +66,23 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertIn('class="toc"', article)
         self.assertIn('id="progressBar"', article)
         self.assertIn('普通人如何高效使用 AI', article)
+
+    def test_practice_guide_has_its_own_entry_and_keeps_series_order(self):
+        guide_name = "劳动法律师用AI运营公众号实战.html"
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{guide_name}"', index)
+
+        intermediate = (ROOT / "普通人如何高效使用AI-进阶篇.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="./{guide_name}"', intermediate)
+        self.assertIn('href="普通人如何高效使用AI-精通篇.html"><span>下一篇</span>', intermediate)
+        last = (ROOT / "普通人如何高效使用AI-精通篇.html").read_text(encoding="utf-8")
+        self.assertNotIn("<span>下一篇</span>", last)
+
+        guide = (ROOT / guide_name).read_text(encoding="utf-8")
+        self.assertIn('id="tocNav"', guide)
+        self.assertIn("<table>", guide)
+        self.assertIn("<pre><code", guide)
+        self.assertNotIn('class="article-nav"', guide)
 
 
 if __name__ == "__main__":

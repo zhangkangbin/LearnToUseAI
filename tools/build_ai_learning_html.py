@@ -14,6 +14,14 @@ ARTICLES = [
     ("进阶篇", "普通人如何高效使用AI-进阶篇.md", "普通人如何高效使用AI-进阶篇.html"),
     ("精通篇", "普通人如何高效使用AI-精通篇.md", "普通人如何高效使用AI-精通篇.html"),
 ]
+LAWYER_GUIDE = (
+    "劳动法律师用 AI 运营公众号",
+    "劳动法律师用AI运营公众号实战.md",
+    "劳动法律师用AI运营公众号实战.html",
+)
+READER_LINKS = {
+    f"./{source}": f"./{output}" for _, source, output in [*ARTICLES, LAWYER_GUIDE]
+}
 
 
 STYLE = """
@@ -41,12 +49,18 @@ const nav=document.querySelector('#tocNav'),headings=window.__headings||[];if(na
 """
 
 
+def local_link(match: re.Match[str]) -> str:
+    label, href = match.groups()
+    path, separator, anchor = href.partition("#")
+    return f'<a href="{READER_LINKS.get(path, path)}{separator}{anchor}">{label}</a>'
+
+
 def inline(text: str) -> str:
     value = html.escape(text, quote=False)
     value = re.sub(r"`([^`]+)`", r"<code>\1</code>", value)
     value = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", value)
     value = re.sub(r"\[([^]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', value)
-    value = re.sub(r"\[([^]]+)\]\(((?:\./|\.\./|/)[^)]+)\)", r'<a href="\2">\1</a>', value)
+    value = re.sub(r"\[([^]]+)\]\(((?:\./|\.\./|/)[^)]+)\)", local_link, value)
     return value
 
 
@@ -96,29 +110,34 @@ def markdown_to_html(text: str) -> tuple[str, list[tuple[int, str, str]]]:
 
 
 def render_article(title, body, headings, previous, next_article) -> str:
-    nav = '<div class="article-nav">'
-    if previous: nav += f'<a href="{previous["href"]}"><span>上一篇</span>{previous["label"]}</a>'
-    if next_article: nav += f'<a href="{next_article["href"]}"><span>下一篇</span>{next_article["label"]}</a>'
-    nav += "</div>"
+    links = []
+    if previous:
+        links.append(f'<a href="{previous["href"]}"><span>上一篇</span>{previous["label"]}</a>')
+    if next_article:
+        links.append(f'<a href="{next_article["href"]}"><span>下一篇</span>{next_article["label"]}</a>')
+    nav = '<div class="article-nav">' + "".join(links) + "</div>" if links else ""
     return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}｜AI 学习系列</title>{STYLE}</head><body><div class="progress"><i id="progressBar"></i></div><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><button id="tocToggle" aria-label="打开目录">目录</button><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><div class="layout"><aside class="toc"><nav id="tocNav"></nav></aside><main><article>{body}{nav}</article></main></div><script>window.__headings={json.dumps(headings, ensure_ascii=False)};</script>{SCRIPT}</body></html>'''
 
 
 def render_index() -> str:
     cards = "".join(f'<a class="card" href="{href}"><span>第 {i + 1} 篇</span><h2>{label}</h2><p>从“{label}”开始阅读本系列。</p></a>' for i, (label, _, href) in enumerate(ARTICLES))
-    return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习系列</title>{STYLE}</head><body><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><main class="home"><p class="sequence">基础篇 → 进阶篇 → 精通篇</p><h1>普通人如何高效使用 AI</h1><p class="lead">一套从理解工具、建立工作流，到沉淀个人能力系统的离线阅读资料。</p><section class="cards">{cards}</section></main>{SCRIPT}</body></html>'''
+    guide_title, _, guide_href = LAWYER_GUIDE
+    guide_card = f'''<a class="card practice-guide" href="{guide_href}">
+<h2>{guide_title}</h2><p>用员工常问的劳动法问题做出第一篇文章，安排每日备稿，接待主动咨询的读者。</p></a>'''
+    return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习系列</title>{STYLE}<style>.practice-guide{{margin:1.5rem 0;border-inline-start:4px solid var(--accent)}}.practice-guide h2{{margin-top:0}}</style></head><body><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><main class="home"><p class="sequence">基础篇 → 进阶篇 → 精通篇</p><h1>普通人如何高效使用 AI</h1><p class="lead">一套从理解工具、建立工作流，到沉淀个人能力系统的离线阅读资料。</p>{guide_card}<section class="cards">{cards}</section></main>{SCRIPT}</body></html>'''
 
 
 def main() -> None:
     records = []
-    for label, source_name, output_name in ARTICLES:
+    for label, source_name, output_name in [*ARTICLES, LAWYER_GUIDE]:
         source = ROOT / source_name
         if not source.exists(): raise FileNotFoundError(f"Missing source Markdown: {source}")
         body, headings = markdown_to_html(source.read_text(encoding="utf-8"))
         title = headings[0][1] if headings else label
         records.append((label, output_name, title, body, headings))
     for index, (_, output_name, title, body, headings) in enumerate(records):
-        previous = {"label": records[index - 1][0], "href": records[index - 1][1]} if index else None
-        next_article = {"label": records[index + 1][0], "href": records[index + 1][1]} if index + 1 < len(records) else None
+        previous = {"label": records[index - 1][0], "href": records[index - 1][1]} if 0 < index < len(ARTICLES) else None
+        next_article = {"label": records[index + 1][0], "href": records[index + 1][1]} if index + 1 < len(ARTICLES) else None
         (ROOT / output_name).write_text(render_article(title, body, headings, previous, next_article), encoding="utf-8")
     (ROOT / "index.html").write_text(render_index(), encoding="utf-8")
 
