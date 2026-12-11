@@ -2,7 +2,7 @@
 
 ## 1. 为什么不能只要求“返回 JSON”
 
-“返回 JSON”只能约束外观，不能保证字段完整、类型正确或枚举合法。Structured Outputs 的核心价值，是让输出遵循明确的 JSON Schema，使下游程序能够可靠解析和验证。
+在提示词里写“返回 JSON”，解析时仍可能遇到代码围栏或多余的说明。API 的 JSON 模式约束 JSON 语法。若下游还需要固定字段、类型和枚举，可在支持的模型上启用严格结构化输出。以 OpenAI Responses API 为例，在 `text.format` 对象里指定 `type: "json_schema"`、名称、Schema 和 `strict: true` 后，完整且未拒答的输出会遵循受支持的 Schema。程序应先检查错误、未完成或拒答，再读取业务对象。[OpenAI 结构化输出与异常处理](https://developers.openai.com/api/docs/guides/structured-outputs)
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ Schema 只能保证结构，不能保证事实真实。例如 `deadline` 符合�
 }
 ```
 
-`additionalProperties: false` 能防止模型随意增加下游程序不认识的字段；`enum` 把状态限制在业务允许范围内。
+`additionalProperties: false` 拒绝多写的字段，`enum` 把状态限定为约定的值。OpenAI 严格模式要求每层对象都关闭额外字段，并把每个属性列入 `required`。如果新增“负责人”而证据里可能没有姓名，可以让 `owner` 必须出现、类型允许 `["string", "null"]`，缺失时填 `null`。不同模型支持的校验关键字有差异，接入前用选定模型验证示例中的日期格式和最小长度约束。[OpenAI 支持的 JSON Schema 子集](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas)
 
 ## 3. Schema 设计原则
 
@@ -78,7 +78,7 @@ flowchart TD
     F -->|是| H[进入后续流程]
 ```
 
-应用端仍需检查：开始日期不得晚于结束日期；`source_id` 必须存在且当前用户有权访问；“已确认”条目必须能在原始资料中找到。
+应用端应先验证日期是真实存在的日历日期。统一成 `YYYY-MM-DD` 后可以按字符串比较起止顺序。下面的 `sourceIds` 由服务端按当前用户权限生成。编号通过校验后，还要读原文核对条目的说法，例如一条“已合并”的 PR 只能证明合并。
 
 ```ts
 function validateReport(report: WeeklyReport, sourceIds: Set<string>) {
@@ -99,7 +99,7 @@ function validateReport(report: WeeklyReport, sourceIds: Set<string>) {
 
 | 变化 | 风险 | 建议 |
 | --- | --- | --- |
-| 新增可选字段 | 低 | 消费者忽略未知字段或同步升级 |
+| 新增可空字段 | 按旧 Schema 严格验收的消费者会拒收新字段 | 先升级消费者或协商版本，再让生产者输出 |
 | 新增必填字段 | 高 | 发布新版本并迁移 |
 | 删除枚举值 | 高 | 先停止产生，再迁移历史数据 |
 | 字符串改数组 | 高 | 新字段并行过渡 |
