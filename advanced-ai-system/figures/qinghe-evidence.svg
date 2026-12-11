@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="332" viewBox="0 0 780 332" role="img" aria-labelledby="title desc">
+  <title id="title">从工单 T-17 到待审核周报草稿</title>
+  <desc id="desc">上方箭头将工单里的已合并映射为有引用的进展。下方箭头将空的验收日期映射为待确认的问题，提醒读者不能据此填写日期。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#267766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;fill:#163e34}
+      .title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:700}
+      .label{font-size:17px;fill:#42645b}.value{font-size:22px;font-weight:600}
+      .step{font-size:17px;font-weight:700;fill:#286c5d}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="778" height="330" rx="18" fill="#f3f8f5" stroke="#bfd4ca"/>
+  <text class="title" x="26" y="43">一张工单能支持哪些结论？</text>
+  <text class="label" x="752" y="42" text-anchor="end">青禾项目 · 周报练习</text>
+  <rect x="26" y="65" width="286" height="241" rx="12" fill="#fff" stroke="#a9c5ba"/>
+  <rect x="440" y="65" width="314" height="241" rx="12" fill="#fff" stroke="#72a694"/>
+  <path d="M38 65h262q12 0 12 12v41H26V77q0-12 12-12" fill="#e2eee7"/>
+  <path d="M452 65h290q12 0 12 12v41H440V77q0-12 12-12" fill="#cfece1"/>
+  <text class="head" x="46" y="100">工单 T-17</text>
+  <text class="head" x="460" y="100">待审核草稿</text>
+  <path d="M46 213h246m168 0h274" stroke="#cddfd6" fill="none"/>
+  <text class="label" x="46" y="151">工单状态</text>
+  <text class="value" x="46" y="186">导出功能已合并</text>
+  <text class="label" x="46" y="243">验收日期</text>
+  <rect x="45" y="251" width="87" height="40" rx="6" fill="#f4f7f5" stroke="#adc5b8" stroke-dasharray="5 4"/>
+  <text class="value" x="88" y="279" text-anchor="middle">未填写</text>
+  <g stroke="#267766" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M324 173h103"/><path d="M324 265h103"/>
+  </g>
+  <text class="step" x="375" y="158" text-anchor="middle">引用原文</text>
+  <text class="step" x="375" y="250" text-anchor="middle">保留问题</text>
+  <text class="label" x="460" y="151">本周进展</text>
+  <text class="value" x="460" y="186">导出功能已合并（T-17）</text>
+  <text class="label" x="460" y="243">待确认项</text>
+  <text class="value" x="460" y="279">验收日期待负责人确认</text>
+</svg>

@@ -46,6 +46,21 @@ class MarkdownConversionTests(unittest.TestCase):
         )
         self.assertIn('href="./劳动法律师用AI运营公众号实战.html#每日备稿"', html)
 
+    def test_casebook_link_and_static_contents(self):
+        builder = load_builder()
+        link, _ = builder.markdown_to_html("[办案手册](./劳动法律师AI办案手册.md#第一课) · [本页跳转](#第一课)")
+        self.assertIn(f'href="./{builder.LAWYER_CASEBOOK[2]}#第一课"', link)
+        self.assertIn('href="#第一课">本页跳转</a>', link)
+        text = "# 律师手册\n\n## 第一课\n\n### 输入与核对\n\n```text\n只读 <材料>\n回列出处\n```"
+        body, headings = builder.markdown_to_html(text)
+        page = builder.render_casebook("律师手册", body, headings)
+        self.assertIn('<a data-level="3" href="#输入与核对">输入与核对</a>', page)
+        self.assertIn('<code class="language-text">只读 &lt;材料&gt;\n回列出处</code>', page)
+        self.assertIn("navigator.clipboard.writeText(code.textContent)", page)
+        self.assertIn("range.selectNodeContents(code)", page)
+        self.assertNotIn("localStorage", page)
+        self.assertIn(f'href="{builder.LAWYER_CASEBOOK[2]}"', builder.render_index())
+
     def test_figure_caption_alt_text_and_jump_link(self):
         builder = load_builder()
         html, _ = builder.markdown_to_html(
@@ -71,6 +86,23 @@ class MarkdownConversionTests(unittest.TestCase):
 
 
 class GeneratedSiteTests(unittest.TestCase):
+    def test_casebook_is_shareable_and_discoverable(self):
+        builder = load_builder()
+        _, source, output = builder.LAWYER_CASEBOOK
+        page = (ROOT / output).read_text(encoding="utf-8")
+        body, headings = builder.markdown_to_html((ROOT / source).read_text(encoding="utf-8"))
+        self.assertEqual(page, builder.render_casebook(headings[0][1], body, headings))
+        self.assertIn("<pre><code", body)
+        self.assertIn("<table>", body)
+        for level, _label, anchor in headings:
+            if level in (2, 3):
+                self.assertIn(f'href="#{anchor}"', page)
+        self.assertNotRegex(page, r'<(?:script|img|iframe)\b[^>]*\bsrc="(?!data:)|<link\b[^>]*\brel="stylesheet"')
+        self.assertIn(f'href="{output}"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(f'href="./{output}"', (ROOT / builder.LAWYER_GUIDE[2]).read_text(encoding="utf-8"))
+        for entry in ("README.md", "阅读与学习导航.md"):
+            self.assertIn(f"](./{source})", (ROOT / entry).read_text(encoding="utf-8"))
+
     def test_offline_illustrations_and_links(self):
         builder = load_builder()
         for _, source, output in [*builder.ARTICLES, builder.LAWYER_GUIDE]:

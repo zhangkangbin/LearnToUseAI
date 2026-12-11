@@ -19,8 +19,14 @@ LAWYER_GUIDE = (
     "劳动法律师用AI运营公众号实战.md",
     "劳动法律师用AI运营公众号实战.html",
 )
+LAWYER_CASEBOOK = (
+    "劳动法律师 AI 办案手册",
+    "劳动法律师AI办案手册.md",
+    "劳动法律师AI办案手册.html",
+)
+READERS = (*ARTICLES, LAWYER_GUIDE, LAWYER_CASEBOOK)
 READER_LINKS = {
-    f"./{source}": f"./{output}" for _, source, output in [*ARTICLES, LAWYER_GUIDE]
+    f"./{source}": f"./{output}" for _, source, output in READERS
 }
 
 # Standalone Markdown images become offline figures. A title supplies the caption.
@@ -75,7 +81,7 @@ def inline(text: str) -> str:
     value = re.sub(r"`([^`]+)`", r"<code>\1</code>", value)
     value = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", value)
     value = re.sub(r"\[([^]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', value)
-    value = re.sub(r"\[([^]]+)\]\(((?:\./|\.\./|/)[^)]+)\)", local_link, value)
+    value = re.sub(r"\[([^]]+)\]\(((?:\./|\.\./|/|#)[^)]+)\)", local_link, value)
     return value
 
 
@@ -146,6 +152,57 @@ def markdown_to_html(text: str) -> tuple[str, list[tuple[int, str, str]]]:
     return "\n".join(output), headings
 
 
+def render_casebook(title, body, headings) -> str:
+    """A self-contained copy for sharing with readers outside the course."""
+    contents = "".join(
+        f'<a data-level="{level}" href="#{anchor}">{html.escape(label)}</a>'
+        for level, label, anchor in headings if level in (2, 3)
+    )
+    return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>{STYLE}
+<style>
+body.casebook{{--accent:#175e56}}
+.casebook .topbar{{height:auto;min-height:56px;display:flex;flex-wrap:wrap}}
+.casebook .topbar a{{font-size:.91rem;color:var(--accent);text-underline-offset:.2em}}
+.casebook .topbar .brand{{color:var(--text);font-weight:720}}
+.casebook .toc summary{{font-weight:700;cursor:pointer}}
+.casebook .toc nav{{display:grid;gap:3px}}
+.casebook article{{max-width:870px}}
+.casebook main{{min-width:0}}
+.casebook :is(h1,h2,h3,details){{scroll-margin-top:5rem}}
+.casebook article th,.casebook article td{{min-width:7.5em;vertical-align:top;overflow-wrap:anywhere}}
+.casebook pre{{white-space:pre-wrap;overflow-wrap:anywhere}}
+.casebook article a{{text-underline-offset:.2em}}
+.casebook .copy-tools{{display:flex;align-items:center;gap:.65em;font-size:.88rem;color:var(--muted);margin:1em 0 -.6em}}
+.copy-tools button{{font:inherit;font-weight:650;border:1px solid var(--accent);color:var(--accent);background:var(--surface);padding:.25em .8em;border-radius:6px;cursor:pointer}}
+.casebook footer{{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.9rem}}
+@media(max-width:760px){{.casebook .toc{{display:block;position:static;max-height:none;padding:.45rem .85rem;margin:0 0 1.2rem;box-shadow:none}}.casebook .toc nav{{max-height:48vh;overflow:auto}}.casebook article h1{{font-size:1.85rem}}.casebook table{{font-size:.93rem;overscroll-behavior-x:contain}}.casebook article td,.casebook article th{{padding:.5rem .65rem}}}}
+@media(prefers-color-scheme:dark){{body.casebook{{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#aeb7c5;--line:#455366;--accent:#89d7cb;--code:#151d29;--shadow:none}}}}
+@media print{{.casebook .topbar,.casebook .toc,.casebook .copy-tools{{display:none}}.casebook .layout{{display:block;padding:0}}.casebook article{{max-width:none}}.casebook table{{display:table;width:100%}}.casebook article td,.casebook article th{{min-width:0}}}}
+</style></head><body class="casebook" id="top"><header class="topbar"><a class="brand" href="#top">律师办案手册</a><a href="#bookContents">章节目录</a></header>
+<div class="layout"><aside class="toc"><details open id="bookContents"><summary>本册目录</summary><nav id="tocNav" aria-label="本册章节">{contents}</nav></details></aside>
+<main><article>{body}<footer>本册可单独保存和转发。正文、目录和模板均可离线阅读，外部工具与核验网站需要联网。课程内的延伸阅读链接需保留相邻文件。<a href="#top">回到开头</a></footer></article></main></div>
+<script>
+const contents=document.querySelector('#bookContents');
+if(window.matchMedia('(max-width:760px)').matches) contents.open=false;
+document.querySelector('a[href="#bookContents"]').addEventListener('click',()=>{{contents.open=true;}});
+contents.querySelector('nav').addEventListener('click',event=>{{if(event.target.closest('a')&&window.matchMedia('(max-width:760px)').matches)contents.open=false;}});
+for(const code of document.querySelectorAll('article pre > code')){{
+  const controls=document.createElement('div'),button=document.createElement('button'),status=document.createElement('span');
+  controls.className='copy-tools';button.type='button';button.textContent='复制文本';status.setAttribute('role','status');
+  controls.append(button,status);code.parentElement.before(controls);
+  button.addEventListener('click',async()=>{{
+    try{{await navigator.clipboard.writeText(code.textContent);status.textContent='已复制';return;}}catch{{}}
+    const range=document.createRange(),selection=window.getSelection();range.selectNodeContents(code);
+    selection.removeAllRanges();selection.addRange(range);
+    try{{if(document.execCommand('copy')){{status.textContent='已复制';return;}}}}catch{{}}
+    status.textContent='已选中，可从菜单复制';
+  }});
+}}
+</script></body></html>'''
+
+
 def render_article(title, body, headings, previous, next_article) -> str:
     links = []
     if previous:
@@ -162,13 +219,16 @@ def render_index() -> str:
         "进阶篇": "把两份软件报价换算到同一周期，用一场活动的问卷记录设计下次改进。",
         "精通篇": "用原始数据核查一句行业判断，再用四周记录衡量写周报省了多少时间。",
         LAWYER_GUIDE[0]: "跟着批注修改公众号草稿，制作小红书时间线图卡，再试收每天的备稿。",
+        LAWYER_CASEBOOK[0]: "选一份模拟案卷，整理证据、核对法源，用可复制的模板练习律师日常工作。",
     }
     cards = []
-    for label, _, href in [*ARTICLES, LAWYER_GUIDE]:
+    for label, _, href in READERS:
         cards.append(
             f'<a class="card" href="{href}"><h2>{label}</h2>'
             f'<p>{descriptions[label]}</p></a>'
         )
+    cards.append('<a class="card" href="advanced-ai-system/index.html"><h2>高级 AI 系统学习路线</h2>'
+                 '<p>用青禾项目的周报助手走完四个离线实验，按问题查阅 28 篇图文专题。</p></a>')
     example = "basic-meeting-evidence"
     return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习系列</title>{STYLE}
@@ -190,7 +250,7 @@ def render_index() -> str:
 
 def main() -> None:
     records = []
-    for label, source_name, output_name in [*ARTICLES, LAWYER_GUIDE]:
+    for label, source_name, output_name in READERS:
         source = ROOT / source_name
         if not source.exists(): raise FileNotFoundError(f"Missing source Markdown: {source}")
         body, headings = markdown_to_html(source.read_text(encoding="utf-8"))
@@ -199,7 +259,11 @@ def main() -> None:
     for index, (_, output_name, title, body, headings) in enumerate(records):
         previous = {"label": records[index - 1][0], "href": records[index - 1][1]} if 0 < index < len(ARTICLES) else None
         next_article = {"label": records[index + 1][0], "href": records[index + 1][1]} if index + 1 < len(ARTICLES) else None
-        (ROOT / output_name).write_text(render_article(title, body, headings, previous, next_article), encoding="utf-8")
+        if output_name == LAWYER_CASEBOOK[2]:
+            page = render_casebook(title, body, headings)
+        else:
+            page = render_article(title, body, headings, previous, next_article)
+        (ROOT / output_name).write_text(page, encoding="utf-8")
     (ROOT / "index.html").write_text(render_index(), encoding="utf-8")
 
 

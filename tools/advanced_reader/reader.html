@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用青禾项目的周报助手练习证据核对、检索版本、幂等重试与智能体交接。四个离线实验，28 篇图文专题。">
+<title>高级 AI 系统学习路线</title>
+<style><!--CSS--></style></head>
+<body><a class="skip" href="#content">跳到正文</a>
+<header><div class="bar"><a class="brand" href="#overview"><span class="mark" aria-hidden="true">▤</span> AI 学习手册</a>
+<nav aria-label="主导航"><a href="#overview">学习路线</a><a href="#catalog">专题目录</a><a href="../index.html">系列首页 ↗</a></nav></div></header>
+<main id="content" tabindex="-1">
+<section id="overview" class="panel" data-label="学习路线">
+<div class="hero"><div><div class="eyebrow"><span class="line"></span> 工程实践　/　项目周报助手</div>
+<h1>高级 AI 系统<br>学习路线</h1>
+<p class="deck">代码已经合并，周报能写“已验收”吗？从一张工单开始，跟着同一份草稿走过取证、检索、保存和交接。</p>
+<a class="primary" href="#lab-1">从第一份草稿开始　→</a> <a class="textlink" href="#catalog">查看 28 篇专题</a>
+</div><figure class="hero-picture"><a href="./figures/qinghe-evidence.svg" target="_blank" rel="noopener"><img src="./figures/qinghe-evidence.svg" alt="T-17 的已合并进入周报进展，空白的验收日期进入待确认项。"><span>查看证据图 ↗</span></a></figure></div>
+<div class="sectionhead"><div><div class="eyebrow">学习顺序</div><h2>用四个实验走完一份周报</h2></div>
+<p>先按自己的判断操作，再看记录。改动一个条件，观察哪一步跟着变。</p></div>
+<div class="stagegrid">
+<a class="stage" href="#lab-1"><span>01　/　核心基础</span><h3>这一句有证据吗？</h3><p>给草稿填入进展和日期，找出材料支持的边界。</p><em>整理草稿　→</em></a>
+<a class="stage" href="#lab-2"><span>02　/　可信知识与记忆</span><h3>引用的制度过期了吗？</h3><p>改变查询日期，比较两份都能搜到的周报制度。</p><em>核对版本　→</em></a>
+<a class="stage" href="#lab-3"><span>03　/　可靠性与安全</span><h3>回执丢失，要再存一次吗？</h3><p>分别用旧键和新键重试，亲自数一数草稿。</p><em>重放请求　→</em></a>
+<a class="stage" href="#lab-4"><span>04　/　复杂智能体系统</span><h3>缺一份回单，谁来接手？</h3><p>花两次只读查询，给审核人留下可继续处理的交接单。</p><em>执行交接　→</em></a>
+</div><p class="fine">实验使用虚构记录和本地规则。无需账号、API 密钥或安装软件，刷新页面会清空实验记录。专题里的纸笔练习也可独立完成。</p>
+</section>
+
+<section id="catalog" class="panel" data-label="专题目录" hidden><div class="eyebrow">参考阅读　/　28 篇</div><h1>按问题找专题</h1><p class="deck">从一次具体故障切入。每章都有图解、案例和一项能自己核对的练习。</p>
+<div class="catalog-grid">
+<div><h2>01　核心基础</h2><p>模型看到了什么，如何约束它的输出？</p><div class="chapterlist"><!--STAGE1--></div></div>
+<div><h2>02　可信知识与记忆</h2><p>材料从哪里来，谁能读，到哪天有效？</p><div class="chapterlist"><!--STAGE2--></div></div>
+<div><h2>03　可靠性与安全</h2><p>怎样找到失败的一步，判断能否重试？</p><div class="chapterlist"><!--STAGE3--></div></div>
+<div><h2>04　复杂智能体系统</h2><p>何时允许探索，又在何时停下交给人？</p><div class="chapterlist"><!--STAGE4--></div></div>
+</div></section>
+
+<section id="lab-1" class="panel lab" data-label="给草稿找证据" hidden>
+<div class="eyebrow">实验 01 / 04　·　核心基础</div><h1>给草稿找证据</h1>
+<p class="deck">审核人只收到你填的三个字段。读两张原始记录，写一条他能回头查证的成果。</p>
+<div class="labgrid"><div class="sources"><h2>原始记录</h2><div class="record"><small>工单　T-17</small><h3>导出功能</h3><dl><dt>开发状态</dt><dd>已合并，关联 PR-42</dd><dt>验收日期</dt><dd>—（未填）</dd></dl></div>
+<div class="record"><small>合并记录　PR-42</small><h3>导出功能合入主分支</h3><dl><dt>合并时间</dt><dd>2026-07-08</dd><dt>验收回单</dt><dd>未附</dd></dl></div></div>
+<form id="evidence-form" class="bench"><h2>填写周报草稿</h2>
+<label>成果措辞<select name="claim"><option value="">选择进展</option><option value="merged">导出功能已合并</option><option value="accepted">导出功能已验收</option></select></label>
+<label>验收日期<select name="date"><option value="">选择日期</option><option value="merge-date">2026-07-08</option><option value="unknown">待确认</option></select></label>
+<label>本条成果的依据<select name="source"><option value="">选择来源</option><option value="policy">周报提交制度</option><option value="ticket">T-17 与 PR-42</option></select></label>
+<button class="primary">核对草稿</button><div id="evidence-result" class="result" aria-live="polite">提交后会逐项核对措辞、日期和来源。</div></form></div>
+<p class="challenge"><strong>再试一次</strong>　只把验收日期改为合并日。哪一个字段会被退回？为什么另两个字段仍然合格？</p>
+<footer><span>对应专题　<a href="#ch01">01 上下文工程</a> · <a href="#ch02">02 结构化输出</a></span><a href="#lab-2">下一实验 →</a></footer></section>
+
+<section id="lab-2" class="panel lab" data-label="找出当时生效的制度" hidden>
+<div class="eyebrow">实验 02 / 04　·　可信知识与记忆</div><h1>找出当时生效的制度</h1><p class="deck">两份制度都包含“周报截止”。查 6 月底的历史规定，再查 7 月初的规定，试试引用能否跟着日期切换。</p>
+<div class="labgrid"><div class="sources"><h2>文档时间线</h2><div class="timeline">
+<div><small>2026-01-01 至 06-30（含）</small><h3>P-OLD　周报制度</h3><p>每周五 17:00 前提交。</p></div>
+<div><small>2026-07-01 起</small><h3>P-NOW　周报制度</h3><p>每周五 16:00 前提交，同时替代 P-OLD。</p></div></div></div>
+<form id="policy-form" class="bench"><h2>回答同一个问题</h2><p>按查询日有效的制度，周报在周五几点截止？</p>
+<label>查询日<input name="asof" type="date" value="2026-06-30" min="2026-01-01" max="2026-12-31" required></label>
+<label>你会引用的版本<select name="source"><option value="">选择来源</option><option>P-OLD</option><option>P-NOW</option></select></label>
+<button class="primary">检查引用</button><div id="policy-result" class="result" aria-live="polite">先试 6 月 30 日，再试 7 月 1 日。</div></form></div>
+<p class="challenge"><strong>迁移到自己的知识库</strong>　如果检索结果只显示“周报制度”，你还需要检索工具返回哪两个字段，才能解释为什么选中了这一版？</p>
+<footer><span>对应专题　<a href="#ch06">06 检索增强生成</a> · <a href="#ch07">07 知识库更新</a></span><a href="#lab-3">下一实验 →</a></footer></section>
+
+<section id="lab-3" class="panel lab" data-label="重放一次超时的保存" hidden>
+<div class="eyebrow">实验 03 / 04　·　可靠性与安全</div><h1>重放一次超时的保存</h1><p class="deck">两边看到的结果可能不同。用相同内容保存草稿，先预测草稿数，再对照客户端回执与服务端账本。</p>
+<div class="labgrid"><div class="sources"><h2>客户端</h2><p>项目为青禾，内容摘要固定为 H1。第一次用操作键 <code>QH-W28-v1</code> 保存，模拟服务会在写入后丢失回执。</p>
+<div class="actions"><button id="save-first" class="primary">首次保存，模拟断线</button><button id="save-same" disabled>用原键重试</button><button id="save-new" disabled>换一个新键重试</button></div>
+<div class="result" id="save-status" aria-live="polite">尚未发出请求。</div></div>
+<div class="bench"><div class="bench-head"><h2>服务端账本</h2><button class="subtle" id="save-reset">重置实验</button></div><strong class="metric"><span id="save-count">0</span> 份草稿</strong>
+<div class="tablescroll"><table><thead><tr><th>操作键</th><th>摘要</th><th>编号</th></tr></thead><tbody id="ledger"><tr><td colspan="3">尚无记录</td></tr></tbody></table></div>
+<p class="fine">模拟服务按“项目 + 操作键”查找已提交结果，同键同内容返回原编号。换键代表新的创建请求。</p></div></div>
+<p class="challenge"><strong>通过标准</strong>　能用账本解释为什么一次超时后已经有一份草稿，为什么换键会新增一份。若实际服务不能去重，也无法查结果，就停下来核实。</p>
+<footer><span>对应专题　<a href="#ch11">11 链路追踪</a> · <a href="#ch16">16 幂等与补偿</a></span><a href="#lab-4">下一实验 →</a></footer></section>
+
+<section id="lab-4" class="panel lab" data-label="把未决问题交给审核人" hidden>
+<div class="eyebrow">实验 04 / 04　·　复杂智能体系统</div><h1>把未决问题交给审核人</h1><p class="deck">负责人问“导出何时验收”。你只有两次只读查询，资料里没有验收回单。挑选要读的记录，决定何时停止并交接。</p>
+<div class="labgrid"><div class="sources"><h2>选择调查动作</h2><p>剩余查询　<strong id="budget">2 / 2</strong></p><div class="actions" id="lookup"><button data-read="T-17">读取工单 T-17</button><button data-read="PR-42">读取合并记录 PR-42</button><button data-read="P-NOW">读取周报制度 P-NOW</button></div><ol class="log" id="read-log" aria-label="查询记录"></ol></div>
+<div class="bench"><div class="bench-head"><h2>交接预览</h2><button class="subtle" id="handoff-reset">重置实验</button></div>
+<dl class="handoff"><dt>已查来源</dt><dd id="found">尚无</dd><dt>已证实进展</dt><dd id="finding">尚未核实</dd><dt>未决问题</dt><dd>验收日期与验收回单</dd><dt>下一位负责人</dt><dd>项目审核人 · 核对验收回单</dd></dl>
+<div class="actions"><button class="primary" id="handoff">结束调查，转人工审核</button><button id="publish">尝试直接发布</button></div>
+<div class="result" id="handoff-result" aria-live="polite">当前角色只有读取和交接权限，发送记录为 0。</div></div></div>
+<p class="challenge"><strong>再走一条分支</strong>　重置后先读 P-NOW。它会花掉一次查询，却无法证明验收。交接单应当保留这种缺口。</p>
+<footer><span>对应专题　<a href="#ch18">18 工作流与智能体</a> · <a href="#ch19">19 任务交接</a></span><a href="#catalog">继续读专题 →</a></footer></section>
+
+<!--CHAPTERS-->
+</main><dialog id="diagram-dialog"><div><button id="close-diagram" type="button">关闭大图 ✕</button></div><div class="diagram-scroll"><img alt=""></div></dialog>
+<noscript><p>交互练习需要启用浏览器的 JavaScript。也可从项目中的 advanced-ai-system/README.md 打开纸笔练习。</p></noscript>
+<script><!--JS--></script></body></html>

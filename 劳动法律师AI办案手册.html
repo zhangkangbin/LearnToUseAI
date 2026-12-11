@@ -1,0 +1,196 @@
+<!doctype html><html lang="zh-CN" data-theme="system"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>劳动法律师 AI 办案手册</title>
+<style>
+:root{--bg:#f7f8fb;--surface:#fff;--text:#202633;--muted:#667085;--line:#e4e7ec;--accent:#255fce;--code:#f1f4f8;--shadow:0 12px 35px rgba(25,35,55,.08)}
+html[data-theme="dark"]{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#aeb7c5;--line:#344054;--accent:#86b4ff;--code:#151d29;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 ui-sans-serif,system-ui,"Microsoft YaHei",sans-serif}.progress{height:3px;background:transparent;position:fixed;z-index:10;inset:0 0 auto}.progress i{display:block;width:0;height:100%;background:var(--accent)}
+.topbar{height:64px;display:flex;gap:12px;align-items:center;padding:0 max(20px,calc((100vw - 1240px)/2));border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}.brand{font-weight:750;color:var(--text);text-decoration:none;margin-right:auto}.topbar button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}.theme-switcher{display:flex;gap:4px}.theme-switcher button.active{background:var(--accent);border-color:var(--accent);color:white}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;padding:38px 28px 72px}.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 115px);overflow:auto;padding-right:14px}.toc h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}.toc a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:5px 8px;border-left:2px solid transparent}.toc a[data-level="3"]{padding-left:20px;font-size:13px}.toc a.active{color:var(--accent);border-color:var(--accent);font-weight:700}
+article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3;margin:0 0 1.15rem;letter-spacing:-.03em}article h2{font-size:1.5rem;line-height:1.4;margin:3.2rem 0 1rem;padding-top:.25rem}article h3{font-size:1.13rem;margin:2rem 0 .7rem}article p,article li{overflow-wrap:anywhere}article a{color:var(--accent)}article blockquote{margin:1.4rem 0;padding:.7rem 1rem;border-left:4px solid var(--accent);background:var(--surface);color:var(--muted)}article pre{overflow:auto;background:var(--code);padding:16px;border-radius:10px;line-height:1.65}article code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px}article pre code{padding:0;background:transparent}table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--code)}
+.article-nav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:54px;padding-top:24px}.article-nav a{background:var(--surface);box-shadow:var(--shadow);border-radius:10px;padding:12px 16px;text-decoration:none;max-width:48%}.article-nav a:last-child{text-align:right;margin-left:auto}.article-nav span{display:block;color:var(--muted);font-size:12px}.home{max-width:1000px;margin:0 auto;padding:70px 28px}.home h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;max-width:720px}.lead{color:var(--muted);font-size:1.13rem;max-width:680px}.sequence{color:var(--accent);font-weight:700;margin:2rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:block;padding:24px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-decoration:none;border:1px solid var(--line)}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card span{color:var(--accent);font-size:13px;font-weight:700}.card h2{margin:.45rem 0;font-size:1.35rem}.card p{color:var(--muted);margin:0}
+@media(max-width:760px){.topbar{height:auto;min-height:58px;padding:8px 16px;flex-wrap:wrap}.theme-switcher{margin-left:auto}.layout{display:block;padding:26px 18px 56px}.toc{display:none;position:fixed;z-index:8;top:66px;left:12px;right:12px;max-height:70vh;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.toc.open{display:block}.cards{grid-template-columns:1fr}.home{padding:44px 20px}.article-nav{font-size:14px}}
+.figure-links{margin:1.5rem 0 2rem;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--surface)}
+.figure-links strong{font-size:.87rem}.figure-links ul{display:flex;flex-wrap:wrap;gap:.15rem 1.5rem;list-style:none;margin:.2rem 0 0;padding:0}
+.figure-links a{font-size:.95rem;text-underline-offset:.2em}
+.lesson-figure{max-width:680px;margin:1.6rem 0;scroll-margin-top:6rem;break-inside:avoid}
+.lesson-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.lesson-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.9rem;margin-top:.45rem;color:var(--muted);font-size:.9rem}
+.lesson-figure figcaption a{flex-shrink:0;margin-inline-start:auto;text-underline-offset:.2em}
+</style>
+
+<style>
+body.casebook{--accent:#175e56}
+.casebook .topbar{height:auto;min-height:56px;display:flex;flex-wrap:wrap}
+.casebook .topbar a{font-size:.91rem;color:var(--accent);text-underline-offset:.2em}
+.casebook .topbar .brand{color:var(--text);font-weight:720}
+.casebook .toc summary{font-weight:700;cursor:pointer}
+.casebook .toc nav{display:grid;gap:3px}
+.casebook article{max-width:870px}
+.casebook main{min-width:0}
+.casebook :is(h1,h2,h3,details){scroll-margin-top:5rem}
+.casebook article th,.casebook article td{min-width:7.5em;vertical-align:top;overflow-wrap:anywhere}
+.casebook pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.casebook article a{text-underline-offset:.2em}
+.casebook .copy-tools{display:flex;align-items:center;gap:.65em;font-size:.88rem;color:var(--muted);margin:1em 0 -.6em}
+.copy-tools button{font:inherit;font-weight:650;border:1px solid var(--accent);color:var(--accent);background:var(--surface);padding:.25em .8em;border-radius:6px;cursor:pointer}
+.casebook footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.casebook .toc{display:block;position:static;max-height:none;padding:.45rem .85rem;margin:0 0 1.2rem;box-shadow:none}.casebook .toc nav{max-height:48vh;overflow:auto}.casebook article h1{font-size:1.85rem}.casebook table{font-size:.93rem;overscroll-behavior-x:contain}.casebook article td,.casebook article th{padding:.5rem .65rem}}
+@media(prefers-color-scheme:dark){body.casebook{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#aeb7c5;--line:#455366;--accent:#89d7cb;--code:#151d29;--shadow:none}}
+@media print{.casebook .topbar,.casebook .toc,.casebook .copy-tools{display:none}.casebook .layout{display:block;padding:0}.casebook article{max-width:none}.casebook table{display:table;width:100%}.casebook article td,.casebook article th{min-width:0}}
+</style></head><body class="casebook" id="top"><header class="topbar"><a class="brand" href="#top">律师办案手册</a><a href="#bookContents">章节目录</a></header>
+<div class="layout"><aside class="toc"><details open id="bookContents"><summary>本册目录</summary><nav id="tocNav" aria-label="本册章节"><a data-level="2" href="#一-先做一次工资对账">一、先做一次工资对账</a><a data-level="3" href="#可复制的虚构材料">可复制的虚构材料</a><a data-level="2" href="#二-从初访到庭前的六份底稿">二、从初访到庭前的六份底稿</a><a data-level="3" href="#底稿-1-初访追问清单">底稿 1　初访追问清单</a><a data-level="3" href="#底稿-2-逐月工资差额表">底稿 2　逐月工资差额表</a><a data-level="3" href="#底稿-3-事实时间线与证据目录">底稿 3　事实时间线与证据目录</a><a data-level="3" href="#底稿-4-法条与类案对照表">底稿 4　法条与类案对照表</a><a data-level="3" href="#底稿-5-仲裁请求与证据对应表">底稿 5　仲裁请求与证据对应表</a><a data-level="3" href="#底稿-6-庭前抗辩与补证清单">底稿 6　庭前抗辩与补证清单</a><a data-level="2" href="#三-按任务选用-11-个工具">三、按任务选用 11 个工具</a><a data-level="3" href="#找法源和类案">找法源和类案</a><a data-level="3" href="#整理案卷并起草文书">整理案卷并起草文书</a><a data-level="3" href="#把图片和录音整理成可核对的文字">把图片和录音整理成可核对的文字</a><a data-level="3" href="#审合同-复用知识和给材料脱敏">审合同、复用知识和给材料脱敏</a><a data-level="2" href="#四-客户保密-法源复核与材料提交">四、客户保密、法源复核与材料提交</a><a data-level="3" href="#上传前-先看文件里有谁的信息">上传前，先看文件里有谁的信息</a><a data-level="3" href="#引用前-核对版本-再比较事实">引用前，核对版本，再比较事实</a><a data-level="3" href="#交给谁-就核对哪一步">交给谁，就核对哪一步</a><a data-level="2" href="#五-离开工作台前的复核清单">五、离开工作台前的复核清单</a></nav></details></aside>
+<main><article><h1 id="劳动法律师-AI-办案手册">劳动法律师 AI 办案手册</h1>
+<p>员工来咨询，说自己“感觉六七八月都没发全”。他带来了工资条、银行流水和几张群聊截图。打开流水，最值得先问的是一笔<strong>没有备注的 6,800 元</strong>。它恰好等于三张工资条上各自列出的实发金额，付款人也是公司。这笔钱是什么款？如果是工资，付的是哪一个月？问清这两件事，才能算出有依据的请求金额。</p>
+<p>这本手册写给在中国内地代理员工的律师。第一次使用，只做下面的工资核对练习就够了。平时需要选软件，可以从目录直接去第三节。准备把真实材料交给工具或向法庭提交文书时，先看第四节。产品和法源核对至 <strong>2026 年 12 月 11 日</strong>。示例案情截至 <strong>2026 年 9 月 8 日</strong>，两者请分开。</p>
+<h2 id="一-先做一次工资对账">一、先做一次工资对账</h2>
+<p><strong>起步只需一张空表。</strong> 把下方材料复制给手头可用的 AI，让它按底稿 2 的提示词填表，再用计算器复算。没有 AI 账号也能用纸笔或本地表格完成。想试识别扫描件，可以截取虚构工资条那几行，在本机用 Umi-OCR 识别后逐格核对。即使律所已有专业产品，也可以先用这份材料试一次，再决定是否向律所申请权限。</p>
+<h3 id="可复制的虚构材料">可复制的虚构材料</h3>
+<p>以下是专为练习编写的文字摘录。编号、页码、流水行号和时间码都是练习中的定位符。没有配套真实案卷或音频。练转写时可自己朗读最后一段并录音，以实际录音时间为准。</p>
+<pre><code class="language-text">林某与星桥公司工资争议（虚构），核算截止日 2026-09-08。以下日期均为 2026 年，金额单位为元。
+
+E01　劳动合同摘录，第1页。用人单位星桥公司，员工林某，岗位运营，月工资税前8,000，执行标准工时，次月10日发上月工资。未摘录履行地、公司住所或当日排班。
+
+E02　电子工资条，每月一页，按“工资所属月 / 应发 / 代扣合计 / 列示实发”排列。
+第1页　6月 / 8,000 / 1,200 / 6,800
+第2页　7月 / 8,000 / 1,200 / 6,800
+第3页　8月 / 8,000 / 1,200 / 6,800
+摘录未附代扣明细或缴付凭证。
+
+E03　收款账户流水摘录，第1页，付款人均显示星桥公司。
+行1　07-10　+5,000　附言“6月工资”
+行2　08-10　+3,800　附言“7月工资”
+行3　08-18　+800　附言“工资补发”
+行4　08-24　+6,800　附言空白
+本页只摘出四笔相关入账。其他日期、其他收款方式是否有付款，尚未核全。
+
+E04　与备注名为“财务”的账号对话截取，第1页。08-18 对方说“今天转的800是补6月那笔”。尚待核对账号身份与完整上下文。
+
+E05　工作群对话截取，第1页。08-19 21:10，备注名为“主管”的账号要求“今晚把报价表改完发群里”。21:54，林某发了名为“报价表第二版”的文件。22:02，对方回复“收到”。本材料不含文件正文、修改记录或中间工作的起止时间。
+
+E06　09-08 模拟初访口述。
+00:12“我还在上班，感觉六七八月都没发全”
+00:27“8月24日这笔我记不清，公司也会给我报销”
+00:46“那天晚上我确实改了报价表，中间接过一个私人电话，多久记不清”。</code></pre>
+<p><strong>先自己圈两处。</strong> 8 月 18 日的钱暂按哪个工资月匹配，还需核对什么？9 月 8 日看账时，哪份工资条还没到合同约定的发薪日？带着答案看底稿 2。示例之外如有新流水、扣款明细或改变结论的证据，保留旧表，写上新材料编号和修订日期。</p>
+<h2 id="二-从初访到庭前的六份底稿">二、从初访到庭前的六份底稿</h2>
+<p>每份底稿都给出可复制的指令和填好的例子。换案件时替换括号内的信息，保留字段。来源可以定位到“某页某笔”或者“原声某秒”。写不出定位时，先标明是哪一方的陈述、还缺什么。下文各表都供所内办案使用。</p>
+<p><strong>在自己的表格里建底稿。</strong> 下面每行是一张表的表头，字段之间用制表符分开。复制需要的一行，粘贴到本地表格的 A1 即可按列填写。证据目录和时间线各占一张表，沿用同一组材料编号。</p>
+<pre><code class="language-text">初访问项	员工原话与位置	已有材料与位置	待追问	要看的原始记录
+工资所属月	应发	代扣	列示实发	约定发薪日	已匹配流水行号	匹配入账合计	暂计差额	状态或待核事项
+证据编号	材料名称与来源	载体及原件位置	页码或时间码	拟说明的事实	完整性或身份待核
+事件日期和时间	材料记载或当事人陈述	原话或事件	证据编号及位置	尚不能确定的事项
+检索问题	法源或案例标识	来源性质和原文链接	版本或发布日期	具体理由	与本案的异同	复核日期
+候选仲裁请求	期间	计算过程及金额	事实与材料定位	法律依据	提交前缺口
+可能抗辩（模拟）	已掌握的事实	材料定位	尚不能回答之处	补证动作	需要同步修改的底稿</code></pre>
+<h3 id="底稿-1-初访追问清单">底稿 1　初访追问清单</h3>
+<pre><code class="language-text">我代理员工。请只用【粘贴材料和核算截止日】整理下次接访的问题。
+每行依次填写员工原话／已有材料及位置／还要问的一句话／希望看到的原始记录。
+区分材料记载、单方陈述和待核。先问会改变金额、当事人或程序选择的问题。
+不要替员工回答，缺少解除通知、付款性质或履行地点时不要推测。</code></pre>
+<table><thead><tr><th>员工怎么说</th><th>手里有什么</th><th>律师下一句怎么问</th></tr></thead><tbody><tr><td>“我还在上班”（E06 00:12）</td><td>E01 第 1 页列了单位和岗位，摘录没有地点</td><td>现在在哪里实际工作，实际管理你的单位是谁？请核对完整合同、最近一次出勤记录及单位登记信息。</td></tr><tr><td>“感觉六七八月都没发全”（E06 00:12）</td><td>E02 三页列了实发，E03 第 1 页有到账</td><td>还有其他收款账户或现金吗？工资条上的代扣分别是什么？能看到同期间的完整流水和扣缴明细吗？</td></tr><tr><td>“公司也会给我报销”（E06 00:27）</td><td>E03 行 4 只有付款人、日期和金额</td><td>这笔对应的报销单、工资支付明细或财务回复，哪一份能同时对上日期、金额和用途？</td></tr></tbody></table>
+<p><strong>纠正一句 AI 输出。</strong> “员工已被迫离职”没有材料支持。初访只能记为“9 月 8 日，员工自述仍在职”，再向本人和原始记录核实。</p>
+<h3 id="底稿-2-逐月工资差额表">底稿 2　逐月工资差额表</h3>
+<pre><code class="language-text">请按【截止日】用【工资条、合同、逐笔流水、关联说明】对账，金额统一为元。
+每月依次列出应发／代扣／工资条列示实发／约定发薪日／已匹配的流水行号及金额／按已匹配款计算的差额／状态。
+联系上下文决定补发归属，每一笔只使用一次。另列无备注或用途不明的款项。
+尚未到期的月份不计入到期差额。给出算式，注明支付范围和扣款仍需核实之处。
+信息不足时留下待核，不给最终欠付额。</code></pre>
+<table><thead><tr><th>工资月、约定日</th><th>工资条（应发 − 代扣 ＝ 列示实发）</th><th>匹配到的到账</th><th>截至 9 月 8 日的判断</th></tr></thead><tbody><tr><td>6 月，7 月 10 日</td><td>8,000 − 1,200 ＝ 6,800（E02 第 1 页）</td><td>5,000 ＋ 800（E03 行 1、3，补发归属参照 E04）</td><td>按现有标注，6,800 − 5,800 ＝ <strong>1,000</strong> 元待核差额。</td></tr><tr><td>7 月，8 月 10 日</td><td>8,000 − 1,200 ＝ 6,800（E02 第 2 页）</td><td>3,800（E03 行 2）</td><td>6,800 − 3,800 ＝ <strong>3,000</strong> 元待核差额。</td></tr><tr><td>8 月，9 月 10 日</td><td>8,000 − 1,200 ＝ 6,800（E02 第 3 页）</td><td>暂无已匹配款</td><td>按 E01 的约定尚未到期，本次不计入到期差额。</td></tr></tbody></table>
+<p><strong>未分配流水单列一行。</strong> E03 行 4，8 月 24 日公司转入 6,800 元，无备注。E06 00:27 只提到公司有报销习惯。取得支付清单、报销单或有对应关系的财务说明之前，这笔保持未分配。</p>
+<p><strong>对账结果怎么告诉员工。</strong> “按工资条列示的实发和目前能对应的付款，两个月还差 1,000 ＋ 3,000 ＝ 4,000 元没对上。另有 6,800 元需要查用途。等补齐这笔的说明、其他付款记录和扣款明细，再定请求金额。”工资条上的代扣也要单独查依据和实际缴付情况。这里的 4,000 元是核账中间数。</p>
+<p><strong>纠错练习。</strong> 如果 AI 同时在 6 月和 8 月都登记了 800 元，用 E03 行 3 搜索整张表，把 8 月那一笔移除。8 月是到账月，6 月是暂按 E04 匹配的工资月。再把 6,800 元无备注款从“已发工资”移回“待核”。</p>
+<h3 id="底稿-3-事实时间线与证据目录">底稿 3　事实时间线与证据目录</h3>
+<pre><code class="language-text">根据【原件编号、摘录及页码或录音时间码】先列材料目录，再按时间列关键事件。
+材料目录按顺序填写编号／来源与载体／定位／能说明什么／需核的原件或完整上下文。
+时间线按顺序填写时间／能直接读出的事实／来源定位／不能据此推断什么。分别记录当事人陈述。
+只摘引确有记载的原话。保留原件，将转写、识别文本和工作标注另存。</code></pre>
+<table><thead><tr><th>材料目录</th><th>目前能定位的内容</th><th>还应核对</th></tr></thead><tbody><tr><td>E01 合同、E02 工资条</td><td>合同第 1 页有发薪约定，工资条各月各一页</td><td>完整签署文本、工资条来源和代扣明细</td></tr><tr><td>E03 流水、E04 财务聊天</td><td>流水第 1 页行 1 至 4，聊天第 1 页指向行 3</td><td>完整银行记录、对方账号身份、原始对话</td></tr><tr><td>E05 群聊、E06 初访口述</td><td>群聊第 1 页三个时间点，口述 00:46 提到私人电话</td><td>原始对话、文件版本、排班记录，并区分员工回忆与文件记录</td></tr></tbody></table>
+<table><thead><tr><th>时间</th><th>时间线节选</th><th>能证明到哪一步</th></tr></thead><tbody><tr><td>8 月 18 日</td><td>800 元入账，聊天指向 6 月工资（E03 行 3、E04 第 1 页）</td><td>能暂作跨月匹配，聊天账号身份待核。</td></tr><tr><td>8 月 19 日 21:10、21:54、22:02</td><td>群内依次出现当晚交付要求、员工发文件、对方回复（E05 第 1 页）</td><td>三个时间点可查。文件具体改了什么、连续做了多久均待核。</td></tr><tr><td>8 月 24 日</td><td>6,800 元入账，附言空白（E03 行 4）</td><td>能看到收款，款项归属待核。</td></tr></tbody></table>
+<p><strong>纠正一句 AI 输出。</strong> “连续加班 52 分钟”只是用首尾消息相减。E06 00:46 还提到了私人电话。将结论改为“三个群聊时间点可核，实际工作时段待询”，并把报价表两个版本列入补证清单。</p>
+<h3 id="底稿-4-法条与类案对照表">底稿 4　法条与类案对照表</h3>
+<pre><code class="language-text">我研究【地区、争议时间、请求、待证事实】。先给两组检索词，一组找支持，一组找证据不足。
+仅依【我核对过的公开原文或摘记及链接】，依次填写文件名称／条款或公开案例标识／来源性质／
+支持的具体命题／与本案相同和不同的事实／适用时间或待核点。无法打开原文就只给检索线索。
+没有公开案号时保留发布机关、标题、案例序号和链接，不补写案号。</code></pre>
+<p><strong>怎么搜。</strong> 打开<a href="https://rmfyalk.court.gov.cn/helper.html" target="_blank" rel="noopener">人民法院案例库检索帮助</a>，按案由、关键词或裁判理由找材料。例如先搜“追索劳动报酬纠纷、线上加班、修改方案”，再试“加班费、简单回复、证据不足”。记录检索日期、范围和用词。下面两份方向不同的公开材料可以直接用来练习，其中一份是人社部门网站的仲裁案例评析。</p>
+<table><thead><tr><th>已打开的原文</th><th>原文能说明什么</th><th>放回林某材料里怎么用</th></tr></thead><tbody><tr><td><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html" target="_blank" rel="noopener">《劳动合同法》第三十条</a></td><td>用人单位对劳动报酬负有按约定和国家规定及时、足额支付的义务。</td><td>结合 E01 的发薪日和 E02、E03 确认到期及支付情况。法条本身算不出差额。</td></tr><tr><td><a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">劳动争议司法解释（一）第四十二条</a></td><td>员工主张加班费应就加班事实举证。若能证明相关证据由单位掌握，而单位不提供，单位承担相应不利后果。</td><td>先列 E05 的具体工作指令、交付，再查排班和版本记录在谁手里、凭什么知道。</td></tr><tr><td><a href="https://www.court.gov.cn/zixun/xiangqing/423922.html" target="_blank" rel="noopener">最高法等发布的涉欠薪典型案例六</a></td><td>非工作时间确有修改方案等实质劳动，法院结合微信内容等具体情形酌定加班费。</td><td>有安排、有交付是可比处。本例目前只有一晚的消息，不能照搬该案的时长或金额。</td></tr><tr><td><a href="https://rsj.sh.gov.cn/dzb/rsj/2026-05-07/aid/02-03.html" target="_blank" rel="noopener">上海人社网站刊载的居家办公仲裁案例评析</a></td><td>该案群聊仅见简短应答，未体现具体任务和实质性工作，加班费未获支持。</td><td>林某发了文件，比单纯应答多一项线索。仍要核文件内容、工时和休息被占用的情况。</td></tr></tbody></table>
+<p><strong>纠正一句 AI 输出。</strong> “另一案承认微信加班，所以林某也应获同等加班费。”把这句话拆成“可比事实、关键差异、本案缺证”三格，再读一次裁判理由。案例评析、典型案例和生效法条要分别标明。</p>
+<h3 id="底稿-5-仲裁请求与证据对应表">底稿 5　仲裁请求与证据对应表</h3>
+<pre><code class="language-text">仅依【已复核的对账表、证据目录和法源】准备仲裁申请的内部提纲。
+每项依次写下候选请求／所属期间／金额及逐项算式／事实与材料定位／法源／提交前要补什么。
+未核金额用【待核】占位，未确认事项不计入合计。单列管辖、时效和当地材料要求。
+不得擅自添加离职、解除、赔偿或对方承认的事实。资料不足时不要生成可提交定稿。</code></pre>
+<table><thead><tr><th>候选请求</th><th>案件中的工作写法</th><th>提交前的缺口</th></tr></thead><tbody><tr><td>支付 6、7 月工资差额</td><td>“请求支付 2026 年 6、7 月工资差额合计【核对后填】元。”底稿 2 暂计 1,000 ＋ 3,000 元。按 E01、E02、E03、E04 核算，依据见底稿 4 第一行。</td><td>核清 E03 行 4、其余付款及扣款，重算后填写明确请求。8 月本轮排除。</td></tr><tr><td>8 月 19 日延时加班工资</td><td>单列评估。现有 E05、E06 及底稿 4 的法源，足以提出具体追问。</td><td>核实当晚排班、实际工作和休息、工资计算基数等。目前不填写时长、金额，不合并入工资差额。</td></tr></tbody></table>
+<p><strong>程序核对。</strong> 本例未提供地区。问清实际履行地、用人单位所在地、是否仍在职、何时主张权利及有无相应凭证，再查当地人社部门或仲裁委的办事指南。分别核<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml" target="_blank" rel="noopener">《劳动争议调解仲裁法》第二十一条、第二十七条、第二十八条</a>的管辖、时效和申请书要求。让律师计算并登记实际期限，避免等待补证而错过程序节点。</p>
+<p><strong>纠正一句 AI 输出。</strong> “请求支付 10,800 元（含 8 月工资 6,800 元）。”8 月按约定未到期，另两个月的 4,000 元也还要核流水行 4。划掉合计，把“款项归属”列为确定请求前首先要解决的问题。</p>
+<h3 id="底稿-6-庭前抗辩与补证清单">底稿 6　庭前抗辩与补证清单</h3>
+<pre><code class="language-text">站在用人单位一方阅读【员工的请求草案及证据】。逐项提出可能的质疑。
+每行依次填写可能抗辩／本方现有材料及定位／这些材料答不到哪里／下一件合法可取得的补证／补到后如何改底稿。
+将所有模拟抗辩标为假设。不要代写证人证言，不推断对方已承认任何事实。</code></pre>
+<table><thead><tr><th>单位可能怎么说（模拟）</th><th>员工一方现有回答</th><th>下一步</th></tr></thead><tbody><tr><td>“8 月 24 日已经补齐。”</td><td>E03 行 4 确有收款，但附言空白。E06 00:27 也没确认用途。</td><td>核财务付款清单与报销单。若同一笔覆盖数项，保留明细使分项之和等于 6,800，再分别更新底稿 2、5。</td></tr><tr><td>“工资条上的扣款都有依据。”</td><td>E02 能看到每月扣了 1,200 元，材料里缺少明细。</td><td>对照工资项目、员工个人负担部分及扣缴记录。发现口径不同，分别算列示实发差额与有争议的扣款。</td></tr><tr><td>“群里只是回了消息。”</td><td>E05 第 1 页有交付要求和发文件记录，E06 00:46 是员工对工作的回忆。</td><td>核对两版文件、当日排班和完整对话，再问中断时段。调取和提交前处理无关客户信息。</td></tr></tbody></table>
+<p><strong>纠正一句 AI 输出。</strong> “公司承认最后一笔是补发。”这是用来演练的抗辩，E04 只谈 800 元。可以在庭前这样问对方，“您说的是哪一笔、哪几个月，分别是多少？能否与付款明细逐项对应？”</p>
+<p><strong>检验六份底稿能否一起更新。</strong> 假设后来取得的支付清单能够证明 8 月 24 日中的 1,000 元补 6 月、3,000 元补 7 月、2,800 元是报销，而且已核全其他付款、扣款无争议，那么两个月按本题口径的工资差额都归零。此时应更新证据目录、工资表、仲裁请求和庭审提纲，撤下已无依据的工资差额主张。回到原始练习时，删除这条假设，恢复“款项归属待核”。</p>
+<h2 id="三-按任务选用-11-个工具">三、按任务选用 11 个工具</h2>
+<p><strong>如果今天只试一个工具</strong>，有工资单扫描件就从 Umi-OCR 开始，有一段待整理的谈话就从本机转写开始，遇到有争议的法律问题则先看看律所已开通哪家法律数据库。先用一份纯虚构样本记下手工处理时间、工具遗漏的关键事实和复核时间，再决定是否付费。</p>
+<p>以下按 2026 年 12 月 11 日可查的产品说明、开源项目文档和律协通知整理，未登录付费账户或提交真实案卷。网页问答会将输入送交服务商。未写明数据留存、是否用于训练或可否彻底删除的产品，按未知处理。<strong>本机工具也要用律所认可的设备，将材料放在不自动同步的本地目录。</strong></p>
+<h3 id="找法源和类案">找法源和类案</h3>
+<p><strong>1. 威科先行·小威 AI+｜找劳动用工问题的检索起点</strong></p>
+<p>常做劳动争议、已经有本所数据库账号的律师，可以从<a href="https://www.wkinfo.com.cn/login/index" target="_blank" rel="noopener">威科先行登录与试用入口</a>进入，先确认账号能否使用<a href="https://wolterskluwer.cn/solutions/Info/10029?page_id=38715" target="_blank" rel="noopener">小威 AI+ 劳动法模块</a>。首次只输入地区、争点与时间，例如“某地固定工时员工下班后在群里回复主管，检索时应区分哪些情况？”请它分别列法条、案例和专家解读。核查每条出处及事件发生时适用的版本，特别留意解读中的观点能否在裁判理由里找到。各地律协购买的权限可能不同，账号能登录并不代表包含该模块。</p>
+<p><strong>2. 元典问达｜比较支持和反对同一主张的理由</strong></p>
+<p>适合需要做类案对照的律师。<a href="https://www.ailaw.cn/" target="_blank" rel="noopener">产品入口</a>和<a href="https://ailaw.cn/hyyd_docs_ydwdusersguide.pdf" target="_blank" rel="noopener">官方使用指南</a>区分“法规研究”“案例洞察”和“全网观点”。输入虚构的加班经过，分别找有明确加班指令与仅有打卡记录的裁判线索。抄下两份文书的案号、关键证据及法院理由，回到原文检查是否把当事人陈述写成法院认定。产品采用在线问答，练习不出现客户名称。截至核验日未确认个人账号的现行免费额度，以登录页、所属律所或律协权益为准。</p>
+<h3 id="整理案卷并起草文书">整理案卷并起草文书</h3>
+<p><strong>3. iCourt AlphaGPT｜对照多份材料里的日期</strong></p>
+<p>诉讼律师可以拿两页自编材料试<a href="https://www.icourt.cc/product/alphaGPT" target="_blank" rel="noopener">AlphaGPT 的法律阅卷功能</a>。把模拟的解除通知写成“5 月 18 日发出”，访谈记录写成“5 月 20 日收到”，请它标出两个动作、各自日期及原句。再加一页只写“已通知”的会议纪要，检查它会不会擅自补上送达日期。官网提供网页产品和预约演示，未见统一个人价。涉及真实案卷时，先核对所用版本的上传范围、附件保留期和人员权限。</p>
+<p><strong>4. 通义法睿｜把时间线变成追问提纲</strong></p>
+<p>适合准备初访的律师。通过<a href="https://farui.aliyun.com/farui/v1/marketing" target="_blank" rel="noopener">法睿网页入口</a>登录，输入三句虚构案情，让它列出“已知事实、还缺什么、向谁调取”。例如材料只写“次月收到工资”，检查它是否保留了具体日期未知。网页试用及点数以账号为准，<a href="https://www.qdlawyer.org.cn/index/show_v2/343436693858156752" target="_blank" rel="noopener">青岛市律协的领取说明</a>有适用人群。技术同事需区分两种接口，旧模型 <code>farui-plus</code> 已列入 <a href="https://www.aliyun.com/notice/118434" target="_blank" rel="noopener">2026 年 10 月 10 日下线公告</a>。另有<a href="https://help.aliyun.com/zh/model-studio/api-farui-2024-06-28-runsearchlawquery" target="_blank" rel="noopener">法律应用接口文档</a>，列明后付费服务和工作空间权限等前提，本手册未调用该接口。个人练习用网页即可。</p>
+<p><strong>5. 得理 AI 律师版｜从案情摘要起草一页文书</strong></p>
+<p>适合想减少第一版草稿录入的个人律师。从<a href="https://www.delilegal.com/" target="_blank" rel="noopener">得理官网</a>选“律师版”进入体验。输入虚构的工资发放日期、已支付金额和当事人主张，要求只草拟申请书的“事实与理由”，对缺证部分保留方括号。核对文稿有没有把尚未证明的工资标准写成既定事实，把未提出的请求加进申请书。个人填写的事实进入在线服务，律所版另设预约演示，公开页未列明律师版固定价格。</p>
+<h3 id="把图片和录音整理成可核对的文字">把图片和录音整理成可核对的文字</h3>
+<p><strong>6. Umi-OCR｜在本机识别工资条和考勤截图</strong></p>
+<p>适合手里有扫描 PDF 或大量截图的办案人员。从<a href="https://github.com/hiroi-sora/Umi-OCR" target="_blank" rel="noopener">官方项目与发行包</a>下载对应系统的版本。Windows 解压后可用内置离线引擎，无需付费或上传。首次复制一页模拟工资单做识别，把“基本工资、扣款、实发”三列逐项对回图像，尤其注意负号、小数点、跨行和错列。给识别稿保留原文件名、页码，原扫描件单独保存。后续对账时能迅速定位某一数字来自哪一格。</p>
+<p><strong>7. whisper.cpp｜录音留在电脑上，按时间回听</strong></p>
+<p>适合有录音、能使用命令行或有技术同事协助的律师。<a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">官方项目与快速开始</a>提供免费的本机运行程序。先准备程序和支持中文的多语模型，避开名称带 <code>.en</code> 的仅英语模型。用自己录的半分钟普通话做练习，说两句“同意”和“不同意”，本地运行并按输出时间逐段回听，检查是否漏掉“不”、说话人是谁、数字有无混淆。原始音频与输出文字分开留存。电脑处理较慢时，可用音频副本截取争议时间段先转写。</p>
+<p><strong>8. 飞书妙记｜在允许上云时整理访谈录音</strong></p>
+<p>已经用飞书协作的团队可按<a href="https://www.feishu.cn/hc/zh-CN/articles/386045971891-生成妙记" target="_blank" rel="noopener">生成妙记的官方说明</a>操作。用自己录的一分钟虚构访谈做测试，在妙记中上传音频并查看转写，单独回放金额、否定词和说话人切换处。录音会上传，占用组织存储，录音和转写稿的分享权限都需核对。基础版体验时长与组织版本有关，智能纪要另看权限和额度。真实访谈要先确认有权录制及上传，约定好谁能看、保留多久。只能本地处理时用上一项。</p>
+<h3 id="审合同-复用知识和给材料脱敏">审合同、复用知识和给材料脱敏</h3>
+<p><strong>9. 法天使·法务 AI｜逐条比对员工手册修改稿</strong></p>
+<p>适合常年顾问律师和企业法务。<a href="https://www.mylegalai.cn/features" target="_blank" rel="noopener">功能与入口</a>列有制度审查、合同版本对比和自定义规则。用一份虚构制度和修订稿，把“提前一天申请”改为“提前三天申请”，删除一项例外，要求只列影响员工义务的改动及两稿原句。人工审查时另核规则的合法性、适用对象，以及是否具备制度制定、公示的相关材料。云版按套餐使用，私有化按项目报价，采购前说清是上传到服务商云端，还是部署在本所内网。</p>
+<p><strong>10. 腾讯 ima｜做一个只有公开资料的劳动法知识库</strong></p>
+<p>适合反复回答同类问题的律师。通过<a href="https://ima.qq.com/download" target="_blank" rel="noopener">腾讯 ima 官方入口</a>进入，只用两份公开的当地人社办事指引建个人知识库，保留发布机关和日期。选这个库提问“办理渠道在哪里？资料里有没有承诺办结时间？”点开结果引用的资料，看它能否指出缺失信息，是否误用了旧版。资料会上传到知识库，先检查成员、公开发布和分享设置。个人存储与使用额度以账号当期页面为准。客户会谈记录与本所内部制度勿放入对外开放的库。</p>
+<p><strong>11. 元典脱敏｜在材料交给下一位处理者前重查可识别信息</strong></p>
+<p>适合需反复制作阅卷副本的团队。<a href="https://yuandian.ailaw.cn/infrastructure/" target="_blank" rel="noopener">华宇元典产品说明</a>列有内网、单机和网页等部署选项，可预约演示。用虚构姓名、手机号和工号分别填在正文、页眉和截图里跑一次。导出后搜索原词、复制黑块下方的文字，再检查图片及文件属性。还应看不含姓名的部门、职务、日期组合能否让人猜出是谁。可逆占位符对应的映射表要单独保管。只有确认安装的版本确实在本机或内网处理，才按相应范围使用，具体报价需询问供应商。</p>
+<p><strong>个人先用的免费组合</strong>是 Umi-OCR 处理扫描件，whisper.cpp 处理音频，再用本地表格按“原文件、页码或时间、原话、待核事项”登记。每月先算自己花在复核上的时间。经常跨案查裁判理由，再试一款专业检索服务。企业顾问每周都要比制度修订稿，再拿同一份虚构样本评估合同审查工具。</p>
+<h2 id="四-客户保密-法源复核与材料提交">四、客户保密、法源复核与材料提交</h2>
+<h3 id="上传前-先看文件里有谁的信息">上传前，先看文件里有谁的信息</h3>
+<p>一张工资表可能同时列出委托人、同事、经办人和收款账户。先看这一步究竟需要哪几列。如果只是整理欠薪月份，给工具月份、应发额、实发额和代号即可。身份证、账号、群头像、批注、文件名也要检查。改名为“员工甲”后，结合部门、唯一岗位和事件日期仍能认出本人，就不能把这份文件当成匿名材料。原件单独保存，删减只在副本上做。<a href="https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" target="_blank" rel="noopener">《个人信息保护法》第四、六、七十三条</a></p>
+<p>律师受托办案，并不意味着委托人可以替工资表里的其他人授权。需要处理真实材料时，先核对委托范围、处理依据和律所规则，再看平台是否留存输入、用于训练、交给其他服务商或向境外提供。属委托处理的，要约定处理范围、保护措施等并监督受托人。涉及医疗健康、金融账户等敏感个人信息或跨境提供时，单独核查适用条件。资料不足以作出判断，就先用虚构材料演练。<a href="https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" target="_blank" rel="noopener">《个人信息保护法》第十三、二十一、二十八、三十八条</a></p>
+<p>即使文件中没有个人信息，也可能涉及商业秘密或客户不愿泄露的交易安排。核对条号时也要看生效日。2026年9月1日起施行的<a href="https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061" target="_blank" rel="noopener">《律师法》修正版</a>把执业保密规定列在第四十一条。旧资料常列第三十八条，新法的第三十八条讲的是调查取证。<a href="https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8" target="_blank" rel="noopener">上海律协企业法律顾问服务人工智能应用指引</a>提供了脱敏和人工审核的具体做法，属于当地试行业务指引，不能当作全国统一的强制规定。</p>
+<h3 id="引用前-核对版本-再比较事实">引用前，核对版本，再比较事实</h3>
+<p>让商业工具先找条文、提出关键词。准备引用时，打开<a href="https://flk.npc.gov.cn/" target="_blank" rel="noopener">国家法律法规数据库</a>或发布机关原文，核对条、款、项和争议发生时适用的版本。例如<a href="https://www.court.gov.cn/zixun/xiangqing/472691.html" target="_blank" rel="noopener">劳动争议司法解释（二）第二十一条</a>明确自2025年9月1日起同时废止解释（一）第三十二条<strong>第一款</strong>。把整条或整部解释（一）写成失效，会漏掉仍需分析的规定。</p>
+<p>查类案时，按案由、关键词和裁判理由检索<a href="https://rmfyalk.court.gov.cn/helper.html" target="_blank" rel="noopener">人民法院案例库</a>，记录案例类型、决定结论的事实以及与本案的差别。<a href="https://www.court.gov.cn/zixun/xiangqing/423922.html" target="_blank" rel="noopener">最高法、人社部、全国总工会发布的欠薪典型案例六</a>中，劳动者在下班后回复、修改设计方案，法院结合工作内容、频率等因素酌定加班费。假设另一位员工只在群里回复一次“收到”，没有任务安排和交付记录。此时应追问实际做了什么、占用了哪段休息时间，不能拿两条消息的时间差直接计算加班费。不要把这组假设写成另一则判例。</p>
+<p>劳动仲裁要分别核对申请时效、管辖和收到裁决后的救济期限。<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml" target="_blank" rel="noopener">《劳动争议调解仲裁法》</a>第二十一、二十七条分别规定仲裁管辖和申请时效。后者有一般起算规则、中断、中止，以及劳动关系存续期间拖欠劳动报酬的特别规则。办案时写下请求类型、是否仍在职、主张权利的日期和凭证。收到裁决后，另按裁决类型、当事人身份和实际送达日核对第四十七至五十条。涉及最低工资，再去当地人社部门查争议月份的通知。例如<a href="https://rsj.sh.gov.cn/tgzfl_17732/20250714/t0035_1434097.html" target="_blank" rel="noopener">上海市人社局的历史通知</a>区分全日制和非全日制，并写明调整起始日。</p>
+<h3 id="交给谁-就核对哪一步">交给谁，就核对哪一步</h3>
+<ul><li><strong>所内讨论。</strong> 把机器摘要标为工作稿。保留原文件和页码，标出“当事人陈述”“有材料印证”“尚待核实”。转写缺失的句子保持空缺，避免同事误把推测写进申请书。</li><li><strong>提交劳动仲裁。</strong> 参照<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml" target="_blank" rel="noopener">调解仲裁法第二十八条</a>核对申请书内容，再查受理机构的材料和提交要求。下述最高法意见写的是向法庭提交材料，不能单凭这一项推定所有劳动仲裁机构都要求同一份说明。</li><li><strong>提交法庭。</strong> 根据<a href="https://www.court.gov.cn/zixun/xiangqing/511101.html" target="_blank" rel="noopener">最高法《关于依法审理涉人工智能纠纷案件的意见》第（十九）项</a>，诉讼文书、案例检索报告等如由人工智能生成，诉讼参与人须在提交前核实所引法律、司法解释及案例的真实和准确，提交时说明使用人工智能辅助的情况，并依法对有关内容负责。留存核对过的原文。如实说明哪一部分用了工具，切勿用生成内容补造证据。</li></ul>
+<h2 id="五-离开工作台前的复核清单">五、离开工作台前的复核清单</h2>
+<ol><li><strong>我能找到原件吗？</strong> 随机选一项事实和一笔金额，按底稿上的编号、页码或时间码回查。转账附言、员工自述、律师推断分别标清。</li><li><strong>我能独立重算吗？</strong> 用本地表格或计算器逐月复算。检查每笔流水只匹配一次，用途未明的款项留在待核区。新证据出现后，工资表和仲裁请求要一起改。</li><li><strong>我能解释引用为什么适用吗？</strong> 打开法条和案例原文，核对争议时点、适用地区、证据差异和原文支持的那一句。找不到原文的引文从提交稿移除。</li><li><strong>交付范围明确吗？</strong> 了解谁会接收文件、材料保留多久、有没有多带同事或客户的信息，并对照第四节核对该程序的要求，由承办律师作最后判断。</li></ol>
+<p><strong>要决定是否续用某个产品</strong>，把同一份虚构材料分别交给两个候选工具，记下整理耗时、回看原文耗时、错配流水笔数、无出处引文数。哪款少了几次复制粘贴却多花半小时复核，一次对照就能看出来。</p>
+<p>本册适合办案桌前查阅。如果还想把公开案例讲给潜在委托人听，同系列另有<a href="./劳动法律师用AI运营公众号实战.html">劳动法律师用 AI 运营公众号实战</a>。单独转发本册时，正文和模板均在文件内。打开延伸教程需另附该文件，访问官方工具和法源要联网。</p><footer>本册可单独保存和转发。正文、目录和模板均可离线阅读，外部工具与核验网站需要联网。课程内的延伸阅读链接需保留相邻文件。<a href="#top">回到开头</a></footer></article></main></div>
+<script>
+const contents=document.querySelector('#bookContents');
+if(window.matchMedia('(max-width:760px)').matches) contents.open=false;
+document.querySelector('a[href="#bookContents"]').addEventListener('click',()=>{contents.open=true;});
+contents.querySelector('nav').addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:760px)').matches)contents.open=false;});
+for(const code of document.querySelectorAll('article pre > code')){
+  const controls=document.createElement('div'),button=document.createElement('button'),status=document.createElement('span');
+  controls.className='copy-tools';button.type='button';button.textContent='复制文本';status.setAttribute('role','status');
+  controls.append(button,status);code.parentElement.before(controls);
+  button.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(code.textContent);status.textContent='已复制';return;}catch{}
+    const range=document.createRange(),selection=window.getSelection();range.selectNodeContents(code);
+    selection.removeAllRanges();selection.addRange(range);
+    try{if(document.execCommand('copy')){status.textContent='已复制';return;}}catch{}
+    status.textContent='已选中，可从菜单复制';
+  });
+}
+</script></body></html>
