@@ -1,4 +1,5 @@
 import importlib.util
+import re
 import unittest
 from pathlib import Path
 
@@ -45,8 +46,53 @@ class MarkdownConversionTests(unittest.TestCase):
         )
         self.assertIn('href="./劳动法律师用AI运营公众号实战.html#每日备稿"', html)
 
+    def test_figure_caption_alt_text_and_jump_link(self):
+        builder = load_builder()
+        html, _ = builder.markdown_to_html(
+            '# 练习\n读客户原话。\n![问"谁" & "何时"](./card.png "核对 <行动项>")\n再检查一遍。'
+        )
+        self.assertIn('href="#figure-card">核对 &lt;行动项&gt;</a>', html)
+        self.assertIn('<p>读客户原话。</p>\n<figure class="lesson-figure" id="figure-card">', html)
+        self.assertIn('<img src="./card.png" alt="问&quot;谁&quot; &amp; &quot;何时&quot;">', html)
+        self.assertIn('<figcaption><span>核对 &lt;行动项&gt;</span>', html)
+        self.assertIn('<a href="./card.png"', html)
+        self.assertIn('</figure>\n<p>再检查一遍。</p>', html)
+
+    def test_untitled_figure_and_fenced_image_syntax(self):
+        builder = load_builder()
+        html, _ = builder.markdown_to_html(
+            '# 练习\n![第一次记录](card.png)\n![第二次记录](card.png)\n'
+            '```markdown\n![代码示范](./example.png)\n```'
+        )
+        self.assertIn('href="#figure-card-2">第二次记录</a>', html)
+        self.assertIn('<figcaption><span>第一次记录</span>', html)
+        self.assertIn('![代码示范](./example.png)</code>', html)
+        self.assertEqual(html.count('<figure '), 2)
+
 
 class GeneratedSiteTests(unittest.TestCase):
+    def test_offline_illustrations_and_links(self):
+        builder = load_builder()
+        for _, source, output in [*builder.ARTICLES, builder.LAWYER_GUIDE]:
+            with self.subTest(source=source):
+                markdown = (ROOT / source).read_text(encoding="utf-8")
+                body, _ = builder.markdown_to_html(markdown)
+                page = (ROOT / output).read_text(encoding="utf-8")
+                self.assertIn(body, page)
+                figures = re.findall(r'<figure class="lesson-figure" id="([^"]+)"><img src="([^"]+)" alt="([^"]+)">', body)
+                self.assertTrue(figures, f"Missing illustrated exercise in {output}")
+                for anchor, src, _alt in figures:
+                    self.assertIn(f'href="#{anchor}"', body)
+                    self.assertTrue((ROOT / src).is_file(), src)
+
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        example = re.search(r'<a href="([^"]+\.html)#(figure-[^"]+)">', index)
+        self.assertIsNotNone(example)
+        page, anchor = example.groups()
+        self.assertIn(f'id="{anchor}"', (ROOT / page).read_text(encoding="utf-8"))
+        for src in re.findall(r'<img src="([^"]+)"', index):
+            self.assertTrue((ROOT / src).is_file(), src)
+
     def test_generated_pages_include_required_reader_features(self):
         expected = [
             "index.html",

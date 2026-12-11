@@ -8,8 +8,16 @@ html[data-theme="dark"]{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#a
 article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3;margin:0 0 1.15rem;letter-spacing:-.03em}article h2{font-size:1.5rem;line-height:1.4;margin:3.2rem 0 1rem;padding-top:.25rem}article h3{font-size:1.13rem;margin:2rem 0 .7rem}article p,article li{overflow-wrap:anywhere}article a{color:var(--accent)}article blockquote{margin:1.4rem 0;padding:.7rem 1rem;border-left:4px solid var(--accent);background:var(--surface);color:var(--muted)}article pre{overflow:auto;background:var(--code);padding:16px;border-radius:10px;line-height:1.65}article code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px}article pre code{padding:0;background:transparent}table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--code)}
 .article-nav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:54px;padding-top:24px}.article-nav a{background:var(--surface);box-shadow:var(--shadow);border-radius:10px;padding:12px 16px;text-decoration:none;max-width:48%}.article-nav a:last-child{text-align:right;margin-left:auto}.article-nav span{display:block;color:var(--muted);font-size:12px}.home{max-width:1000px;margin:0 auto;padding:70px 28px}.home h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;max-width:720px}.lead{color:var(--muted);font-size:1.13rem;max-width:680px}.sequence{color:var(--accent);font-weight:700;margin:2rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:block;padding:24px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-decoration:none;border:1px solid var(--line)}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card span{color:var(--accent);font-size:13px;font-weight:700}.card h2{margin:.45rem 0;font-size:1.35rem}.card p{color:var(--muted);margin:0}
 @media(max-width:760px){.topbar{height:auto;min-height:58px;padding:8px 16px;flex-wrap:wrap}.theme-switcher{margin-left:auto}.layout{display:block;padding:26px 18px 56px}.toc{display:none;position:fixed;z-index:8;top:66px;left:12px;right:12px;max-height:70vh;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.toc.open{display:block}.cards{grid-template-columns:1fr}.home{padding:44px 20px}.article-nav{font-size:14px}}
+.figure-links{margin:1.5rem 0 2rem;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--surface)}
+.figure-links strong{font-size:.87rem}.figure-links ul{display:flex;flex-wrap:wrap;gap:.15rem 1.5rem;list-style:none;margin:.2rem 0 0;padding:0}
+.figure-links a{font-size:.95rem;text-underline-offset:.2em}
+.lesson-figure{max-width:680px;margin:1.6rem 0;scroll-margin-top:6rem;break-inside:avoid}
+.lesson-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.lesson-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.9rem;margin-top:.45rem;color:var(--muted);font-size:.9rem}
+.lesson-figure figcaption a{flex-shrink:0;margin-inline-start:auto;text-underline-offset:.2em}
 </style>
 </head><body><div class="progress"><i id="progressBar"></i></div><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><button id="tocToggle" aria-label="打开目录">目录</button><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><div class="layout"><aside class="toc"><nav id="tocNav"></nav></aside><main><article><h1 id="普通人如何高效使用-AI-精通版">普通人如何高效使用 AI：精通版</h1>
+<nav class="figure-links" aria-label="图解练习"><strong>图解练习</strong><ul><li><a href="#figure-mastery-evidence">把行业判断改写到证据能支持的范围</a></li><li><a href="#figure-mastery-weekly-time">用四周耗时判断下一项该测什么</a></li></ul></nav>
 <h2 id="前言">前言</h2>
 <p>入门阶段，我们学会让 AI 帮自己完成简单任务；进阶阶段，我们开始把 AI 放进工作流里，让它参与拆解、生成、比较、复盘和验证。到了精通阶段，重点再次变化：你不再只是“会用 AI”，而是要建立一套属于自己的 AI 生产系统。</p>
 <p>所谓精通，并不是记住最多提示词，也不是每天尝试最新工具。精通意味着你能稳定地把 AI 转化为成果：更清晰的思考、更快的执行、更可靠的判断、更可复用的方法，以及持续积累的个人能力。</p>
@@ -151,7 +159,9 @@ article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3
 3. 标出最需要核查的 5 个信息；
 4. 告诉我应该去哪些类型的来源验证；
 5. 不要替我编造来源。</code></pre>
-<p>这种提示能让 AI 从“内容生成者”变成“核查助手”，帮助你避免把未经确认的信息写进正式材料。</p>
+<p>读下面这组模拟记录。先遮住图中的改稿，给初稿里的三个词画线：它说的是哪群人、什么指标、哪段时间？再试着写一句能逐字对回记录的话。</p>
+<figure class="lesson-figure" id="figure-mastery-evidence"><img src="./assets/tutorial/mastery-evidence.png" alt="初稿把增长 50% 写成全国市场需求的变化。模拟记录只显示三家试点门店的咨询次数从第一周的 40 次增至第二周的 60 次，改稿须保留样本、时间和指标。"><figcaption><span>把行业判断改写到证据能支持的范围</span><a href="./assets/tutorial/mastery-evidence.png" aria-label="查看原图 — 把行业判断改写到证据能支持的范围">查看原图</a></figcaption></figure>
+<p>如果读者确实需要全国需求数据，就把这个问题留在待核实清单中，另找能覆盖全国、且定义了需求指标的资料。</p>
 <p>---</p>
 <h2 id="第-8-章-建立逻辑审查机制">第 8 章：建立逻辑审查机制</h2>
 <p>除了事实错误，AI 还可能出现逻辑问题。比如理由不能支撑结论、前后标准不一致、用个别例子代表整体、把相关关系当成因果关系。</p>
@@ -303,12 +313,9 @@ article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3
 <table><thead><tr><th>指标</th><th>记录方式</th><th>目标示例</th></tr></thead><tbody><tr><td>耗时</td><td>从准备材料到人工确认的分钟数</td><td>较基线降低 20%</td></tr><tr><td>返工</td><td>被退回或需要大改的次数</td><td>每月不超过 1 次</td></tr><tr><td>遗漏</td><td>交付后发现的关键缺项数</td><td>持续下降</td></tr><tr><td>采用</td><td>模板被重复使用的次数</td><td>每周至少 1 次</td></tr><tr><td>风险</td><td>敏感信息或事实核查问题数</td><td>始终为 0</td></tr></tbody></table>
 <p>指标变差时，不要急着换工具。先回看上下文是否不足、任务是否拆错、质量门是否被跳过，或目标本身是否不合理。</p>
 <h3 id="精通示例-评估周报工作流">精通示例：评估周报工作流</h3>
-<p>你可以记录四周数据：</p>
-<pre><code class="language-text">第 1 周：写周报用时 50 分钟，结构混乱。
-第 2 周：使用 AI 分类事项，用时 35 分钟。
-第 3 周：加入固定模板，用时 25 分钟。
-第 4 周：加入风险检查清单，用时 25 分钟，但遗漏明显减少。</code></pre>
-<p>这时你就能看出，AI 不只是“帮忙写”，而是让周报流程更稳定、更省时。</p>
+<p>用同一口径计时：从开始准备材料，到负责人确认周报。图中记录了四周各写一份周报的示例耗时，以及每周调整的做法。</p>
+<figure class="lesson-figure" id="figure-mastery-weekly-time"><img src="./assets/tutorial/mastery-weekly-time.png" alt="四份周报分别用时 50、35、25、25 分钟。第二周引入 AI 分类，第三周加入模板，第四周加入风险检查。第三、四周耗时相同。"><figcaption><span>用四周耗时判断下一项该测什么</span><a href="./assets/tutorial/mastery-weekly-time.png" aria-label="查看原图 — 用四周耗时判断下一项该测什么">查看原图</a></figcaption></figure>
+<p>第 4 周比第 1 周少花 25 分钟，即 50%。但要判断新增的风险检查值不值得保留，还缺一项记录：第 3、4 周各漏了多少条关键风险？回看两份周报和负责人退回的修改意见，用相同标准计数，再把结果补到耗时旁边。</p>
 <p>---</p>
 <h2 id="第-17-章-建立持续进化机制">第 17 章：建立持续进化机制</h2>
 <p>AI 工具会变化，你的工作也会变化。所以精通不是一次完成，而是持续进化。</p>

@@ -23,6 +23,14 @@ READER_LINKS = {
     f"./{source}": f"./{output}" for _, source, output in [*ARTICLES, LAWYER_GUIDE]
 }
 
+# Standalone Markdown images become offline figures. A title supplies the caption.
+LOCAL_FIGURE = re.compile(
+    r'!\[(?P<alt>[^\]]*)\]\('
+    r'(?P<src>(?!/|[A-Za-z][\w+.-]*:)[^\s()"<>]+)'
+    r'(?:\s+"(?P<caption>[^"]+)")?\)'
+)
+BLOCK_START = re.compile(r"^(?:#{1,6}\s+|```|[-*+]\s+|\d+\.\s+|> |\||!\[)")
+
 
 STYLE = """
 <style>
@@ -34,6 +42,13 @@ html[data-theme="dark"]{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#a
 article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3;margin:0 0 1.15rem;letter-spacing:-.03em}article h2{font-size:1.5rem;line-height:1.4;margin:3.2rem 0 1rem;padding-top:.25rem}article h3{font-size:1.13rem;margin:2rem 0 .7rem}article p,article li{overflow-wrap:anywhere}article a{color:var(--accent)}article blockquote{margin:1.4rem 0;padding:.7rem 1rem;border-left:4px solid var(--accent);background:var(--surface);color:var(--muted)}article pre{overflow:auto;background:var(--code);padding:16px;border-radius:10px;line-height:1.65}article code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px}article pre code{padding:0;background:transparent}table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--code)}
 .article-nav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:54px;padding-top:24px}.article-nav a{background:var(--surface);box-shadow:var(--shadow);border-radius:10px;padding:12px 16px;text-decoration:none;max-width:48%}.article-nav a:last-child{text-align:right;margin-left:auto}.article-nav span{display:block;color:var(--muted);font-size:12px}.home{max-width:1000px;margin:0 auto;padding:70px 28px}.home h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;max-width:720px}.lead{color:var(--muted);font-size:1.13rem;max-width:680px}.sequence{color:var(--accent);font-weight:700;margin:2rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:block;padding:24px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-decoration:none;border:1px solid var(--line)}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card span{color:var(--accent);font-size:13px;font-weight:700}.card h2{margin:.45rem 0;font-size:1.35rem}.card p{color:var(--muted);margin:0}
 @media(max-width:760px){.topbar{height:auto;min-height:58px;padding:8px 16px;flex-wrap:wrap}.theme-switcher{margin-left:auto}.layout{display:block;padding:26px 18px 56px}.toc{display:none;position:fixed;z-index:8;top:66px;left:12px;right:12px;max-height:70vh;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.toc.open{display:block}.cards{grid-template-columns:1fr}.home{padding:44px 20px}.article-nav{font-size:14px}}
+.figure-links{margin:1.5rem 0 2rem;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--surface)}
+.figure-links strong{font-size:.87rem}.figure-links ul{display:flex;flex-wrap:wrap;gap:.15rem 1.5rem;list-style:none;margin:.2rem 0 0;padding:0}
+.figure-links a{font-size:.95rem;text-underline-offset:.2em}
+.lesson-figure{max-width:680px;margin:1.6rem 0;scroll-margin-top:6rem;break-inside:avoid}
+.lesson-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.lesson-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.9rem;margin-top:.45rem;color:var(--muted);font-size:.9rem}
+.lesson-figure figcaption a{flex-shrink:0;margin-inline-start:auto;text-underline-offset:.2em}
 </style>
 """
 
@@ -73,6 +88,7 @@ def slugify(title: str, seen: dict[str, int]) -> str:
 def markdown_to_html(text: str) -> tuple[str, list[tuple[int, str, str]]]:
     lines, output, headings = text.splitlines(), [], []
     seen: dict[str, int] = {}
+    figures = []
     index = 0
     while index < len(lines):
         line = lines[index]
@@ -88,6 +104,22 @@ def markdown_to_html(text: str) -> tuple[str, list[tuple[int, str, str]]]:
             if index < len(lines): index += 1
             klass = f' class="language-{html.escape(language)}"' if language else ""
             output.append(f"<pre><code{klass}>{html.escape(chr(10).join(code))}</code></pre>"); continue
+        figure = LOCAL_FIGURE.fullmatch(line.strip())
+        if figure:
+            alt, src, caption = figure.groups()
+            anchor = slugify(f"figure-{Path(src).stem}", seen)
+            caption = html.escape(caption or alt)
+            figures.append((anchor, caption))
+            src = html.escape(src, quote=True)
+            output.append(
+                f'<figure class="lesson-figure" id="{anchor}">'
+                f'<img src="{src}" alt="{html.escape(alt, quote=True)}">'
+                f'<figcaption><span>{caption}</span>'
+                f'<a href="{src}" aria-label="查看原图 — {caption}">查看原图</a>'
+                '</figcaption></figure>'
+            )
+            index += 1
+            continue
         if re.match(r"^[-*+]\s+", line) or re.match(r"^\d+\.\s+", line):
             ordered = bool(re.match(r"^\d+\.\s+", line)); tag = "ol" if ordered else "ul"; items = []
             pattern = r"^\d+\.\s+(.+)$" if ordered else r"^[-*+]\s+(.+)$"
@@ -104,8 +136,13 @@ def markdown_to_html(text: str) -> tuple[str, list[tuple[int, str, str]]]:
                 rows.append("<tr>" + "".join(f"<td>{inline(cell)}</td>" for cell in cells) + "</tr>"); index += 1
             output.append("<table><thead><tr>" + "".join(f"<th>{inline(cell)}</th>" for cell in headers) + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table>"); continue
         paragraph = [line]; index += 1
-        while index < len(lines) and lines[index].strip() and not re.match(r"^(#{1,6})\s+|^```|^[-*+]\s+|^\d+\.\s+|^> |^\|", lines[index]): paragraph.append(lines[index]); index += 1
+        while index < len(lines) and lines[index].strip() and not BLOCK_START.match(lines[index].lstrip()):
+            paragraph.append(lines[index])
+            index += 1
         output.append(f"<p>{inline(' '.join(part.strip() for part in paragraph))}</p>")
+    if figures and output[0].startswith("<h1 "):
+        items = "".join(f'<li><a href="#{anchor}">{caption}</a></li>' for anchor, caption in figures)
+        output.insert(1, f'<nav class="figure-links" aria-label="图解练习"><strong>图解练习</strong><ul>{items}</ul></nav>')
     return "\n".join(output), headings
 
 
@@ -120,11 +157,35 @@ def render_article(title, body, headings, previous, next_article) -> str:
 
 
 def render_index() -> str:
-    cards = "".join(f'<a class="card" href="{href}"><span>第 {i + 1} 篇</span><h2>{label}</h2><p>从“{label}”开始阅读本系列。</p></a>' for i, (label, _, href) in enumerate(ARTICLES))
-    guide_title, _, guide_href = LAWYER_GUIDE
-    guide_card = f'''<a class="card practice-guide" href="{guide_href}">
-<h2>{guide_title}</h2><p>用员工常问的劳动法问题做出第一篇文章，安排每日备稿，接待主动咨询的读者。</p></a>'''
-    return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习系列</title>{STYLE}<style>.practice-guide{{margin:1.5rem 0;border-inline-start:4px solid var(--accent)}}.practice-guide h2{{margin-top:0}}</style></head><body><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><main class="home"><p class="sequence">基础篇 → 进阶篇 → 精通篇</p><h1>普通人如何高效使用 AI</h1><p class="lead">一套从理解工具、建立工作流，到沉淀个人能力系统的离线阅读资料。</p>{guide_card}<section class="cards">{cards}</section></main>{SCRIPT}</body></html>'''
+    descriptions = {
+        "基础篇": "给一晚的 Excel 练习分配时间，再从客户原话中找出需要追问的信息。",
+        "进阶篇": "把两份软件报价换算到同一周期，用一场活动的问卷记录设计下次改进。",
+        "精通篇": "用原始数据核查一句行业判断，再用四周记录衡量写周报省了多少时间。",
+        LAWYER_GUIDE[0]: "跟着批注修改公众号草稿，制作小红书时间线图卡，再试收每天的备稿。",
+    }
+    cards = []
+    for label, _, href in [*ARTICLES, LAWYER_GUIDE]:
+        cards.append(
+            f'<a class="card" href="{href}"><h2>{label}</h2>'
+            f'<p>{descriptions[label]}</p></a>'
+        )
+    example = "basic-meeting-evidence"
+    return f'''<!doctype html><html lang="zh-CN" data-theme="system"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 学习系列</title>{STYLE}
+<style>
+.home{{padding-block:42px 60px}}
+.home-intro{{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);align-items:center;gap:clamp(1.5rem,6vw,5rem);margin-bottom:2rem}}
+.home-intro h1{{margin:0 0 1rem;font-size:clamp(2rem,4.2vw,3.15rem);text-wrap:balance}}.home-intro img{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}}
+.home-intro a{{display:inline-block;color:var(--accent);font-weight:700;text-underline-offset:.25em}}
+.home .cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}.card h2{{margin-top:0}}
+@media(max-width:650px){{.home-intro,.home .cards{{grid-template-columns:1fr}}.home-intro img{{max-width:380px}}}}
+</style></head><body><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a>
+<div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header>
+<main class="home"><section class="home-intro"><div><h1>普通人如何高效使用 AI</h1>
+<p class="lead">客户希望下个月改善报表导出速度。写会议纪要时，能把“下个月”填进方案的交付日期吗？试着对照原话，检查 AI 整理的行动项。</p>
+<a href="{ARTICLES[0][2]}#figure-{example}">跟着图解核对会议纪要 →</a></div>
+<img src="./assets/tutorial/{example}.png" alt="会议纪要示例中，客户期望与方案请求分开记录，负责人和交付日期留待确认。"></section>
+<nav class="cards" aria-label="选择教程">{"".join(cards)}</nav></main>{SCRIPT}</body></html>'''
 
 
 def main() -> None:

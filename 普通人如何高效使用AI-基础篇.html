@@ -8,8 +8,16 @@ html[data-theme="dark"]{--bg:#111827;--surface:#1c2433;--text:#e6eaf0;--muted:#a
 article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3;margin:0 0 1.15rem;letter-spacing:-.03em}article h2{font-size:1.5rem;line-height:1.4;margin:3.2rem 0 1rem;padding-top:.25rem}article h3{font-size:1.13rem;margin:2rem 0 .7rem}article p,article li{overflow-wrap:anywhere}article a{color:var(--accent)}article blockquote{margin:1.4rem 0;padding:.7rem 1rem;border-left:4px solid var(--accent);background:var(--surface);color:var(--muted)}article pre{overflow:auto;background:var(--code);padding:16px;border-radius:10px;line-height:1.65}article code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px}article pre code{padding:0;background:transparent}table{display:block;overflow:auto;border-collapse:collapse;max-width:100%}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left}th{background:var(--code)}
 .article-nav{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:54px;padding-top:24px}.article-nav a{background:var(--surface);box-shadow:var(--shadow);border-radius:10px;padding:12px 16px;text-decoration:none;max-width:48%}.article-nav a:last-child{text-align:right;margin-left:auto}.article-nav span{display:block;color:var(--muted);font-size:12px}.home{max-width:1000px;margin:0 auto;padding:70px 28px}.home h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.2;max-width:720px}.lead{color:var(--muted);font-size:1.13rem;max-width:680px}.sequence{color:var(--accent);font-weight:700;margin:2rem 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:block;padding:24px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--text);text-decoration:none;border:1px solid var(--line)}.card:hover{border-color:var(--accent);transform:translateY(-2px)}.card span{color:var(--accent);font-size:13px;font-weight:700}.card h2{margin:.45rem 0;font-size:1.35rem}.card p{color:var(--muted);margin:0}
 @media(max-width:760px){.topbar{height:auto;min-height:58px;padding:8px 16px;flex-wrap:wrap}.theme-switcher{margin-left:auto}.layout{display:block;padding:26px 18px 56px}.toc{display:none;position:fixed;z-index:8;top:66px;left:12px;right:12px;max-height:70vh;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.toc.open{display:block}.cards{grid-template-columns:1fr}.home{padding:44px 20px}.article-nav{font-size:14px}}
+.figure-links{margin:1.5rem 0 2rem;padding:.6rem 1rem;border-inline-start:3px solid var(--accent);background:var(--surface)}
+.figure-links strong{font-size:.87rem}.figure-links ul{display:flex;flex-wrap:wrap;gap:.15rem 1.5rem;list-style:none;margin:.2rem 0 0;padding:0}
+.figure-links a{font-size:.95rem;text-underline-offset:.2em}
+.lesson-figure{max-width:680px;margin:1.6rem 0;scroll-margin-top:6rem;break-inside:avoid}
+.lesson-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.lesson-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.9rem;margin-top:.45rem;color:var(--muted);font-size:.9rem}
+.lesson-figure figcaption a{flex-shrink:0;margin-inline-start:auto;text-underline-offset:.2em}
 </style>
 </head><body><div class="progress"><i id="progressBar"></i></div><header class="topbar"><a class="brand" href="index.html">AI 学习系列</a><button id="tocToggle" aria-label="打开目录">目录</button><div class="theme-switcher" aria-label="主题切换"><button data-theme-choice="light">浅色</button><button data-theme-choice="dark">深色</button><button data-theme-choice="system">系统</button></div></header><div class="layout"><aside class="toc"><nav id="tocNav"></nav></aside><main><article><h1 id="普通人如何高效使用-AI">普通人如何高效使用 AI</h1>
+<nav class="figure-links" aria-label="图解练习"><strong>图解练习</strong><ul><li><a href="#figure-basic-learning-plan">把学习目标拆成一晚做得完的练习</a></li><li><a href="#figure-basic-meeting-evidence">核对会议纪要里的负责人和日期</a></li></ul></nav>
 <h2 id="前言">前言</h2>
 <p>AI 正在变成一种新的基础工具。它不像搜索引擎那样只帮我们找到信息，也不像传统软件那样只能按照固定按钮完成固定动作。AI 更像一个可以对话的助手：你可以让它帮你解释概念、整理资料、生成方案、修改文字、规划任务，甚至陪你练习表达和思考。</p>
 <p>但很多人第一次使用 AI 时，会遇到一个共同问题：明明知道它很强，却不知道该怎么问，也不知道它适合帮自己做什么。结果不是问得太宽泛，就是把 AI 的回答直接当成最终答案，最后效果并不稳定。</p>
@@ -101,7 +109,8 @@ article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3
 <pre><code class="language-text">我想在 30 天内入门 Excel 数据分析。
 我每天晚上有 1 小时，基础是会做简单表格，但不会函数和透视表。
 请帮我制定一个学习计划，每周一个阶段，每天安排具体任务，并给出练习建议。</code></pre>
-<p>两者的区别在于，后者告诉了 AI：学习目标、当前基础、时间限制、输出格式和期望结果。</p>
+<figure class="lesson-figure" id="figure-basic-learning-plan"><img src="./assets/tutorial/basic-learning-plan.png" alt="一句模糊的学习请求补上目标、起点、时间和交付形式后，第一晚的练习可分成 15 分钟熟悉表头、35 分钟录入开支和 10 分钟核对金额。"><figcaption><span>把学习目标拆成一晚做得完的练习</span><a href="./assets/tutorial/basic-learning-plan.png" aria-label="查看原图 — 把学习目标拆成一晚做得完的练习">查看原图</a></figcaption></figure>
+<p>如果你每晚只有 30 分钟，把上面提示词中的“1 小时”换掉，再问一次。拿到第一天的安排后，把每项练习的分钟数加起来，看看今晚能不能做完。</p>
 <h3 id="输出前的-60-秒验收">输出前的 60 秒验收</h3>
 <p>AI 给出结果后，不要马上复制。先问自己：它是否回答了任务？是否遗漏材料中的关键信息？语气和格式是否适合受众？是否把猜测写成了事实？是否仍含有不该出现的敏感信息？任一项不通过，就带着具体问题继续追问。</p>
 <p>---</p>
@@ -195,7 +204,9 @@ article{max-width:760px;min-width:0}article h1{font-size:2.25rem;line-height:1.3
 <pre><code class="language-text">客户说系统速度慢，尤其是月底导出报表。希望下个月能优化。还提到权限设置太复杂，新员工不会用。预算暂时不变，但希望我们先给优化方案。</code></pre>
 <p>可以让 AI 整理成：</p>
 <ul><li>客户反馈的问题；</li><li>客户希望的改进方向；</li><li>需要内部确认的事项；</li><li>下一步跟进动作；</li><li>可以写进会议纪要的正式表达。</li></ul>
-<p>这样你不需要从空白文档开始整理。</p>
+<p>谁负责写优化方案？哪天交？读图前，试着从上面的客户原话中圈出这两项的依据。</p>
+<figure class="lesson-figure" id="figure-basic-meeting-evidence"><img src="./assets/tutorial/basic-meeting-evidence.png" alt="客户希望下个月改善报表导出速度，也希望先收到优化方案。记录没有给出方案负责人和交付日期，两项都要向项目组确认。"><figcaption><span>核对会议纪要里的负责人和日期</span><a href="./assets/tutorial/basic-meeting-evidence.png" aria-label="查看原图 — 核对会议纪要里的负责人和日期">查看原图</a></figcaption></figure>
+<p>在纪要里把“下个月”记在客户期望一栏。方案的负责人和交付日期先写“待确认”，拿到项目组答复后再补上。</p>
 <p>---</p>
 <h2 id="第-6-章-用-AI-辅助学习新知识">第 6 章：用 AI 辅助学习新知识</h2>
 <p>AI 很适合做学习助手，尤其适合帮助普通人降低入门难度。</p>

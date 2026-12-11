@@ -17,7 +17,7 @@
 
 ## 离线阅读
 
-下载并解压项目，或将仓库克隆到本地，然后用浏览器打开根目录的 [index.html](./index.html)。首页可以进入基础篇、进阶篇、精通篇和劳动法律师实战，阅读时可用章节目录跳转，也可切换深浅主题。离线阅读无需启动服务或安装 Python。
+下载并解压整个项目，或将仓库克隆到本地，然后用浏览器打开根目录的 [index.html](./index.html)。首页可进入四篇教程，每篇开头的“图解练习”可以直接跳到示例，图下的“查看原图”可打开大图。离线阅读时，请将 `assets/tutorial/` 图片目录和 HTML 一起保留。阅读无需启动服务或安装 Python。
 
 工具调用和高级系统专题以 Markdown 提供，可以在 GitHub 上直接阅读，也可以下载后从两个专题目录的 README 进入。
 
@@ -30,4 +30,4 @@ python tools/build_ai_learning_html.py
 python -m unittest discover -s tools -p "test_*.py"
 ```
 
-生成后打开首页，点入改过的教程即可预览。提交教程修改时，将 Markdown 原稿与对应的 HTML 更新一并提交。
+配图放在 `assets/tutorial/` 中。在对应步骤旁单独一行写 `![描述图中关键内容](./assets/tutorial/example.png "简短图题")`，阅读页会用图题生成图注和跳转入口。生成后打开首页，点入改过的教程即可预览。提交教程修改时，将 Markdown 原稿、配图与对应的 HTML 更新一并提交。
